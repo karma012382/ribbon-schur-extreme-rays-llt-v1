@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.pdf* -text -eol -diff -merge
+*.zip -text -eol -diff -merge
+*.png -text -eol -diff -merge

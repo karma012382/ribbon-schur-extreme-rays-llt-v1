@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the paper and the version of the accompanying software you used."
+title: "Extreme rays of the ribbon Schur cone and positivity of unicellular LLT polynomials"
+type: software
+version: "1.0.0"
+date-released: "2026-12-27"
+authors:
+  - family-names: Kim
+    given-names: Kangsu
+    affiliation: "KΛRMA Research"
+    orcid: "https://orcid.org/0009-0003-3133-8151"
+    email: "KARMA082@proton.me"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - ribbon Schur functions
+  - unit interval graphs
+  - LLT polynomials
+  - Lean 4
+abstract: >-
+  Kangsu Kim (KΛRMA Research). We prove Conjecture 6.1 of Billera, Thomas and van Willigenburg (2006): the facets of the cone of F-positive symmetric functions of degree n are in bijection with the equivalence classes of compositions of n. John Shields (2026, Theorem 1.1) proved pairwise determination at length B(n) ≤ Ω(n)+2. Our result is exposure of all distinct coarsening vectors in the projection to lengths at most Ω(n)+2. Shields used positive parts of the original weight for pairs in Sections 4 and 5. The endpoint inequalities and two-valued counts here handle averages. His Theorems 1.3 and 7.6 give sharp pairs at n = 5 · 6^r. Our family attains each length d+4 for n = 7 · 3^(d+1), d ≥ 0. A three-block clique chain is ribbon-Schur positive if and only if its middle clique is an edge. The positive direction is Victor Wang’s Theorem 4.3. Every chain with at least three blocks and all interior cliques of size at least three fails. The results also cover exact small-component criteria, persistent deficits and infinite path–triangle counterexamples. The five forbidden ordered induced graphs characterize disjoint unions of Wang’s two-headed melting lollipops. The general proof of Conjecture 6.1, the uniform projection bound and the clique-chain and union theorems are mathematical arguments in the paper. The union proofs use explicit finite identities checked by integer arithmetic. Lean 4.37.1 checks 992 named theorems without axioms. Of these, 19 prove the forbidden-pattern equivalence in every order, 12 concern residual and deficit arithmetic, and 961 cover local cut and transport arguments, hook inequalities, a mixed example and the arithmetic of 935 separation certificates in degrees 9 to 11. The encoding of the finite data is verified separately. Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. I directed the research, set the verification standards, reviewed all results, and take full responsibility for the content.

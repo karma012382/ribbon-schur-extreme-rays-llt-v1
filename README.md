@@ -11,7 +11,7 @@ ORCID [0009-0003-3133-8151](https://orcid.org/0009-0003-3133-8151) · KARMA082@p
 
 In the class formulation there is one inequality per equivalence class. Hook coefficients force all nonzero summands to have equal length, so the signs in the complete homogeneous expansion agree. This is why the unsigned vectors in Proposition 6.6 suffice. The paper places the three original clauses next to the theorem. The classes identify equal ribbon functions, including factor reversals. Complementing cuts is a separate involution.
 
-John Shields (2026, Theorem 1.1) proved pairwise determination at length B(n) ≤ Ω(n)+2. Our result is exposure of all distinct coarsening vectors in the projection to lengths at most Ω(n)+2. Shields used positive parts of the original weight for pairs in Sections 4 and 5. The endpoint inequalities and two-valued counts here handle averages. His Theorems 1.3 and 7.6 give sharp pairs at n = 5 · 6^r. Our family attains each length d+4 for n = 7 · 3^(d+1), d ≥ 0. See [J. Shields, Short coarsenings determine ribbon Schur equivalence (2026)](https://doi.org/10.5281/zenodo.23644543).
+Johnny Shields (2026, Theorem 1.1) proved pairwise determination at length B(n) ≤ Ω(n)+2. Our result is exposure of all distinct coarsening vectors in the projection to lengths at most Ω(n)+2. Shields used positive parts of the original weight for pairs in Sections 4 and 5. The endpoint inequalities and two-valued counts here handle averages. His Theorems 1.3 and 7.6 give sharp pairs at n = 5 · 6^r. Our family attains each length d+4 for n = 7 · 3^(d+1), d ≥ 0. See [J. Shields, Short coarsenings determine ribbon Schur equivalence (2026)](https://doi.org/10.5281/zenodo.23644543).
 
 ## Part II. Unit interval graphs
 

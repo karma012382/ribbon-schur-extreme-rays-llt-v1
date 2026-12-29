@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 import os,sys,shutil,subprocess as sp,hashlib,re,json
 
 ROOT=Path(__file__).resolve().parent
+LOW=0x4000 if os.name=='nt' else 0
 SRC=ROOT.joinpath('src','RibbonSchur')
 def require(test,*why):
     if not test:raise ValueError(why)
@@ -33,12 +34,12 @@ def altered(name,text):
 def replay(force):
     tc=ROOT.joinpath('lean-toolchain')
     require(tc.read_text().strip()=='leanprover/lean4:v4.37.1','toolchain pin')
-    prefix=Path(sp.check_output(['lean','--print-prefix'],cwd=ROOT).decode('utf8').strip())
+    prefix=Path(sp.check_output(['lean','--print-prefix'],cwd=ROOT,creationflags=LOW).decode('utf8').strip())
     def exe(tool):
         found=shutil.which(tool,path=str(prefix.joinpath('bin'))) or shutil.which(tool)
         require(found,'missing executable',tool)
         return found
-    version=sp.check_output([exe('lean'),'--version'],cwd=ROOT).decode()
+    version=sp.check_output([exe('lean'),'--version'],cwd=ROOT,creationflags=LOW).decode()
     require(re.search(r'version 4\.37\.1\b',version),'Lean version',version)
     print(version.strip(),flush=True)
     require({p.stem for p in SRC.glob('*.lean')}==set(PUBLIC),'module set')
@@ -58,7 +59,7 @@ def replay(force):
                 env=dict(os.environ,LEAN_PATH=str(work)+os.pathsep+str(prefix.joinpath('lib','lean')),LEAN_NUM_THREADS='1')
                 def run(tool,*args,expected=0):
                     cmd=[exe(tool),*args]
-                    res=sp.run(cmd,cwd=work,env=env,capture_output=True)
+                    res=sp.run(cmd,cwd=work,env=env,capture_output=True,creationflags=LOW)
                     log=(res.stdout+res.stderr).decode('utf8','replace')
                     require(res.returncode==expected,name,tool,res.returncode,log[-1100:])
                     return res.stdout,log
@@ -557,7 +558,7 @@ def expansion_sheet(W,change=False):
     print('Expansion transcript matches every field for',len(W),'graphs')
 
 def manifest(change=False):
-    ignored={'.git','.gitattributes'}
+    ignored={'.git'}
     files={p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*')
            if p.is_file() and ignored.isdisjoint(p.relative_to(ROOT).parts)}
     rows=(ROOT.joinpath('SHA256SUMS.txt')).read_text(encoding='utf8').splitlines()
@@ -566,7 +567,6 @@ def manifest(change=False):
         h,name=line.split('  ',1)
         require(name not in entries and re.fullmatch('[a-f0-9]{64}',h),'entry',name)
         entries[name]=h
-    entries.pop('.gitattributes',None)
     require(set(entries)==files-{'SHA256SUMS.txt'},'tree',files^set(entries))
     if change:entries['README.md']='0'*64
     for p,h in entries.items():
@@ -594,6 +594,11 @@ def main():
     args=ap.parse_args()
     exact()
     manifest()
+    def extra(script):
+        cmd=[sys.executable,'-I','-B','-X','utf8',str(ROOT.joinpath(script))]
+        if args.force_fail:cmd.append('--force-fail')
+        require(sp.run(cmd,cwd=ROOT,creationflags=LOW).returncode==int(args.force_fail),script)
+    extra('depth.py')
     W=json.loads((ROOT.joinpath('data','explicit.json')).read_text(encoding='utf8'))
     if args.force_fail:
         rejection('digest',manifest,True)
@@ -633,7 +638,9 @@ def main():
         sharpness()
     print('FloatOps=0',flush=True)
     if args.integer_only:print('Lean replay omitted by request')
-    else:replay(args.force_fail)
+    else:
+        extra("check_lean.py")
+        replay(args.force_fail)
     if args.force_fail:
         print('All injected defects rejected. BAD=1 EXIT=1')
         return 1

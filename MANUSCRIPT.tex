@@ -8,6 +8,18 @@
 \usepackage[utf8]{inputenc}
 \DeclareUnicodeCharacter{039B}{\ensuremath{\Lambda}}
 \usepackage{lmodern}
+\usepackage{upquote}
+\pdfglyphtounicode{quoteright}{0027}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{ceilingleftbigg}{2308}
+\pdfglyphtounicode{ceilingrightbigg}{2309}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{productdisplay}{220F}
 \usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt,headsep=8mm,footskip=12mm]{geometry}
 \usepackage{amsmath,amssymb,booktabs,array,xcolor}
 \usepackage[protrusion=true,expansion=true]{microtype}
@@ -42,7 +54,7 @@
 \begin{document}
 \color{ink}
 \thispagestyle{empty}
-{\small\sffamily\bfseries\color{tide} ALGEBRAIC COMBINATORICS \hfill DECEMBER 2026\par}
+{\small\sffamily\bfseries\color{tide} ALGEBRAIC COMBINATORICS \hfill v1.1.0  /  DECEMBER 2026\par}
 {\color{tide}\rule{\linewidth}{1.4pt}\par}
 \vspace{6pt}
 {\raggedright\fontsize{23}{27}\selectfont\sffamily\bfseries\color{deep}Extreme rays of the ribbon Schur cone and positivity of unicellular LLT polynomials\par}
@@ -54,37 +66,38 @@
 {\sffamily\bfseries\color{tide} ABSTRACT\par}
 \begingroup
 \small
-We prove Conjecture 6.1 of Billera, Thomas and van Willigenburg (2006): the facets of the cone of F-positive symmetric functions of degree n are in bijection with the equivalence classes of compositions of n. Equivalently, every distinct ribbon Schur function spans an exposed ray of the ribbon cone. Shields (2026) proved pairwise determination at length \(B(n)\le\Omega(n)+2\). We prove that coarsenings with at most \(\Omega(n)+2\) parts suffice to expose the unsigned vectors, with examples attaining this bound at every depth. We characterize the disjoint unions of Wang’s two-headed melting lollipops by five forbidden ordered induced subgraphs and classify ribbon positivity for all three-block clique chains. A three-block chain passes precisely when its middle block is an edge. Every longer chain whose interior cliques all have size at least three fails. We also give exact criteria for adding small components and infinite families with persistent deficits.
+How much of a ribbon can one recover by merging its rows? We prove that every distinct ribbon Schur function spans an exposed ray, resolving the three clauses of Conjecture 6.1 of Billera, Thomas and van Willigenburg in their class formulation. In each degree \(n\ge5\), the least number of parts needed to expose every unsigned coarsening vector equals the least number needed to distinguish pairs. Both equal the arithmetic bound \(B(n)\) of Johnny Shields. We construct pairs whose first distinguishing coefficient differs by one. For unicellular LLT polynomials we characterize unions of Wang graphs by five forbidden ordered induced subgraphs, determine positivity for three clique blocks, and give obstructions for longer chains and criteria for adjoining small components.
 
-The general proof of Conjecture 6.1, the sharp projection bound and the clique-chain and union theorems are mathematical arguments in the paper. The union proofs use explicit finite identities checked by integer arithmetic. Lean 4.37.1 checks 992 named theorems without axioms. Of these, 19 prove the forbidden-pattern equivalence in every order, 12 concern residual and deficit arithmetic, and 961 cover local cut and transport arguments, hook inequalities, a mixed example and the arithmetic of 935 separation certificates in degrees 9 to 11. The encoding of the finite data is verified separately.
 \endgroup
 \vspace{5pt}
 {\color{tide}\hrule}
 
 \subhead{Introduction}
 
-A ribbon has two useful descriptions. Its cuts encode an alternating sum of complete functions. Its Schur coordinates count standard tableaux with specified descents. We use both descriptions. The first turns exposure into a question about averages of coarsening counts. The second fixes the number of cuts, so signed coefficients can be compared at a common length.
+Take the ribbon with row lengths \(1,3\). Erasing its only boundary gives a single row of length four. The ribbon with rows \(1,2,1\) can produce the same two-part partition in two ways. Thus, if we record only coarsenings with at most two parts, the first ribbon sits exactly halfway between a single row and the second ribbon. All three records are distinct. The question is when the records become vertices.
 
-John Shields [S] proved pairwise determination and also supplied sharp pairs. His common-factor, Fourier, mixed derivative and operator descent proofs give further approaches to equivalence. Sun and Zhao (2026) show that a diagonal ribbon maximizes every Schur coefficient at fixed size and height. Together with the hook constraint this already gives extremality for that maximizing class.
+For a ribbon of size \(n\), there are two reasons to expect a short answer. A coarsening into two parts detects a cut together with its reflection. A third part relates the orientations of different reflected pairs. When this leaves a choice, the places where the choice persists form a periodic pattern. Successive periods divide one another. Our main result identifies the longest possible descent and builds a pair of ribbons that forces every step.
 
-The key step of Part I is to move information between positions without changing the degree. After the two- and three-part counts fix the sizes of reflected pairs of cuts, a tagged partition detects changes in the remaining orientations. Either it separates a smaller family or it forces a common composition factor. The resulting divisor chain bounds the number of parts required. The sharpness construction shows why no fixed number of parts works in every degree.
+Johnny Shields [S] introduced the arithmetic function \(B(n)\) and the two ratio restrictions in October 2026 and proved that \(B(n)\) parts suffice to distinguish any two classes. Shields also determined exactly the largest pairwise depth among all degrees up to \(N\) [S, Theorem 1.3]; Theorem A gives the value in each single degree. The direct argument lowering the exposure cutoff to \(B(n)\) for \(n\ge5\) and the observation about the unrestricted unsigned hull in degrees three and four were communicated to us by Johnny Shields (personal communication, 29 December 2026) and are included with permission. Shields also informed us of an independent proof that the pairwise depth is exactly \(B(n)\). Our own derivation of both bounds, including the unit-difference chains, was recorded in unpublished notes dated 28 December 2026.
 
-For LLT functions, graph structure provides a different way to select useful coordinates. We evaluate a family of Hall pairings by the outermost cuts. High coefficients then detect clique chains missed by a single inequality. The derivative in the complete generators makes deficits additive under disjoint union.
+Part I turns the vertex question into a statement about averages. Sections 1 to 4 recover the full vector, §5 gives integral supporting forms and §6 finds their optimal depth. Part II uses supporting forms in the other direction. A negative value rules out a nonnegative ribbon expansion of an LLT coefficient, and disjoint unions let us measure how much an added component can change that value.
 
-\lead{Related results.} McNamara (2008) derives necessary conditions for Schur positivity of skew differences. The order on Schur supports gives context for the row and column constraints. Kiem and Lee (2024) study unicellular LLT polynomials geometrically. Wang (2025) gives positive ribbon expansions for two-headed melting lollipops. Michael Kim (2026) gives the three-shape inequality and higher-degree obstructions. Kangsu Kim (2026) classifies ordered graphs through eight vertices and derives the full block formula for the three-shape test. Here we retain that normalization. The individual contributions of these results are indicated where used.
+\lead{Related results.} McNamara (2008) derives necessary conditions for Schur positivity of skew differences. The order on Schur supports gives context for the row and column constraints. Shields (2026) also proves the equivalence theorem by common factors, by Fourier analysis, by mixed derivatives and by operator descent. Sun and Zhao (2026) show that a diagonal ribbon maximizes every Schur coefficient at fixed size and height. Together with the hook constraint this already gives extremality for that maximizing class. Kiem and Lee (2024) study unicellular LLT polynomials geometrically. Wang (2025) gives positive ribbon expansions for two-headed melting lollipops. Michael Kim (2026) gives the three-shape inequality and higher-degree obstructions. Kangsu Kim (2026) classifies ordered graphs through eight vertices and derives the full block formula for the three-shape test. Here we retain that normalization. The individual contributions of these results are indicated where used.
 
-\subhead{Proof and verification}
+\subhead{What changes in this version}
 
 \begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.66\linewidth}@{}}\toprule
-\textbf{\color{tide}Result} & \textbf{\color{tide}Scope and method}\\ \midrule
-Facets and uniform bound & Mathematical proof for every positive degree in Part I, §§1–6.\\
-Coarsening certificates & 935 formal rows and 16 local and transport lemmas. Integer verification connects the rows to all cut sets.\\
-Forbidden subgraphs & 19 formal theorems in all orders. Wang's expansion supplies positivity.\\
-Chains and unions & Mathematical proofs using explicit integer identities for the small components.\\
-Supporting arithmetic & 12 residual and deficit theorems, 8 hook and coefficient lemmas, and 2 theorems on the mixed chain.\\
+\begin{tabular}{@{}lll@{}}\toprule
+Question & v1.0.0 & v1.1.0\\ \midrule
+Exposure for \(n\ge5\) & Uniform \(\Omega(n)+2\) & Exact \(B(n)\)\\
+Sharpness & Selected degrees & Every admissible chain\\
+Small degrees & General upper bound & Midpoint exception at \(3,4\)\\
+Formal proof & Local lemmas and data & General proof and exact depths\\
+LLT positivity & Patterns, chains, unions & All results retained\\
 \bottomrule\end{tabular}
 \end{center}
+
+Version 1.0.0 is archived at \href{https://doi.org/10.5281/zenodo.25690560}{DOI 10.5281/zenodo.25690560}.
 
 \subhead{Conjecture 6.1 and the theorem proved here}
 
@@ -101,7 +114,7 @@ Billera, Thomas and van Willigenburg (BTvW, §6.2, Conjecture 6.1, arXiv version
 \bottomrule\end{tabular}
 \end{center}
 
-\lead{Equivalence of statements.} For a cut set \(S\) write \(\beta\) for the ordered gaps in \(0,S,n\). Keeping a subset of \(S\) means taking one coarsening of \(\beta\). Sorting its parts gives a partition \(\lambda\). Thus our \(v_S(\lambda)\) is precisely the multiplicity of \(\lambda\) in BTvW's multiset \(\mathcal M(\beta)\), with each surviving subset counted once. Their Proposition 6.6 identifies redundancy with failure of (3), using only inequivalent competitors in (6.10). We read (2) as one inequality per equivalence class. The length comparison at the start of Part I makes the signs in the change of coordinates explicit. Hence the proof of (3) gives (2) and (1). Part I, §5 also gives the separating function explicitly. These are facets of \(K_n\) and rays of its dual. Counting facets of the ribbon cone is a different enumeration.
+\lead{Equivalence of statements.} For a cut set \(S\) write \(\beta\) for the ordered gaps in \(0,S,n\). Keeping a subset of \(S\) means taking one coarsening of \(\beta\). Sorting its parts gives a partition \(\lambda\). Our \(v_S(\lambda)\) is precisely the multiplicity of \(\lambda\) in BTvW's multiset \(\mathcal M(\beta)\), with each surviving subset counted once. Their Proposition 6.6 identifies redundancy with failure of (3), using only inequivalent competitors in (6.10). We read (2) as one inequality per equivalence class. The length comparison at the start of Part I makes the signs in the change of coordinates explicit. Hence the proof of (3) gives (2) and (1). Part I, §5 also gives the separating function explicitly. These are facets of \(K_n\) and rays of its dual. Counting facets of the ribbon cone is a different enumeration.
 
 \lead{Conventions.} In each degree take every composition. A ribbon is a connected skew diagram with no square of four cells, encoded by successive row lengths. Switching the reading direction reverses the composition and preserves its function. BTvW Theorem 4.1 and Corollary 4.2 allow reversal of individual factors in a composition product as well. For example \(12\circ12\) and \(21\circ12\) give equivalent words beyond reversal of the whole word. Here \(12\) means the composition \((1,2)\). Complementing the cuts acts by the conjugating involution \(\omega\), up to reversal. It generally gives a different class, as the row and column show for \(n>1\). We take no quotient by complementation. Graph connectivity is irrelevant to this conjecture. Part II separately allows disconnected graphs.
 
@@ -109,13 +122,13 @@ Billera, Thomas and van Willigenburg (BTvW, §6.2, Conjecture 6.1, arXiv version
 
 \subhead{Statement and notation}
 
-For a composition of \(n\) let \(X\subseteq\{1,\dots,n-1\}\) be its cuts, \(x_a=1_{a\in X}\) on \(\mathbb Z/n\), with \(x_0=0\). Let \(v_X(\lambda)\) count the subsets of \(X\) whose successive gaps between 0 and \(n\), sorted, are the partition \(\lambda\). Equivalently it counts orders of those parts for which every proper partial sum is a cut. To form a \lead{tagged} count, label every part individually, including equal parts, and count admissible orders of these labels. This gives the coordinate multiplied by \(\prod_j m_j(\lambda)!\). Reversal \(x_a\mapsto x_{-a}\) preserves every coordinate.
+\lead{Definition I.1.} For a composition of \(n\) let \(X\subseteq\{1,\dots,n-1\}\) be its cuts, \(x_a=1_{a\in X}\) on \(\mathbb Z/n\), with \(x_0=0\). Let \(v_X(\lambda)\) count the subsets of \(X\) whose successive gaps between 0 and \(n\), sorted, are the partition \(\lambda\). Equivalently it counts orders of those parts for which every proper partial sum is a cut. To form a \lead{tagged} count, label every part individually, including equal parts, and count admissible orders of these labels. This gives the coordinate multiplied by \(\prod_j m_j(\lambda)!\). Reversal \(x_a\mapsto x_{-a}\) preserves every coordinate.
 
-A \lead{family} is a finite collection of cut sets of the same degree. The \lead{support} of a probability distribution is the family of sets having positive mass. At any residue \(a\), the pair \(h(a)=(x_a,x_{-a})\) has \lead{type} 0, 1 or 2 according to the sum of its entries. Type 1 is a \lead{singleton}, also called odd, with positive orientation for \((1,0)\) and negative orientation for \((0,1)\). The \lead{even} pairs are empty and double, of types 0 and 2. In particular the residue 0 is empty.
+\lead{Definition I.2.} A \lead{family} is a finite collection of cut sets of the same degree. The \lead{support} of a probability distribution is the family of sets having positive mass. At any residue \(a\), the pair \(h(a)=(x_a,x_{-a})\) has \lead{type} 0, 1 or 2 according to the sum of its entries. Type 1 is a \lead{singleton}, also called odd, with positive orientation for \((1,0)\) and negative orientation for \((0,1)\). The \lead{even} pairs are empty and double, of types 0 and 2. In particular the residue 0 is empty.
 
-\lead{Theorem.} For every \(n\ge1\), if \(v_X=\mathbb E v_Y\) for a probability distribution with finite support, then every member of its support has \(v_Y=v_X\). Thus every distinct coarsening vector is exposed. In fact the proof constructs an integral exposing functional by successive linear tests.
+\lead{Theorem I.1 (convex rigidity over any ordered field).} For every \(n\ge1\), if \(v_X=\mathbb E v_Y\) for a probability distribution with finite support, then every member of its support has \(v_Y=v_X\). Thus every distinct coarsening vector is exposed. In fact the proof constructs an integral exposing functional by successive linear tests.
 
-Here and below we may include \(X\) itself in the support by mixing in a positive atom there. A linear statistic attaining its target average and bounded to one side of its target is constant on the support. We will also apply this observation to a statistic taking only two values. The same arguments work for the family surviving a sequence of linear tests, with the option of restricting to the extremizing face at each step.
+\lead{Proof of Theorem I.1.} Here and below we may include \(X\) itself in the support by mixing in a positive atom there. A linear statistic attaining its target average and bounded to one side of its target is constant on the support. We will also apply this observation to a statistic taking only two values. The same arguments work for the family surviving a sequence of linear tests, with the option of restricting to the extremizing face at each step.
 
 By the complete homogeneous expansion
 \[
@@ -125,7 +138,7 @@ a conic representation of \(R_X\) gives this convex representation. Indeed the c
 
 Detecting a failure of periodicity by a list of positive parts whose sum is the original degree was done for pairs of compositions by Shields [S, Sections 4 and 5]. Here the test must hold for an average of many compositions, which needs the endpoint inequalities of Section 1 and the two-valued count of Section 3.2.
 
-In the proof, \(X\) is the target and \(Y\) a sample. The hypothesis equates each sample mean of a linear statistic to the target value. In particular the tagged three-part count \(T\) below is nonnegative and has mean \(T_X\). A zero target count forces a zero count on every sample of positive mass.
+In this argument, \(X\) is the target and \(Y\) a sample. The hypothesis equates each sample mean of a linear statistic to the target value. In particular the tagged three-part count \(T\) below is nonnegative and has mean \(T_X\). A zero target count forces a zero count on every sample of positive mass.
 
 \subhead{1. Rigidity of the two- and three-part coordinates}
 
@@ -136,7 +149,9 @@ Write \(C_a=x_a+x_{-a}\), \(g(a)=x_a-x_{-a}\) and use corresponding variables on
 \]
 For nonzero residues \(a,b,c\) with \(a+b+c=0\bmod n\), \(T\) is the tagged three-part statistic. Take positive representatives, negating all three if their sum is \(2n\). Each order tests its first and last parts. This works with repeated labels. When \(c\) is of fixed even type, \(T=B(a,b)+x_c(C_a+C_b)\) on the support, so the \lead{mean} of \(B(a,b)\) is known.
 
-We claim \lead{each \(C_a\) is constant}. Suppose \(u\in P\) has nonconstant \(C_u\). We prove \(u+P\subseteq P\). Fix \(v\in P\), allowing \(u=v\). The sum cannot be zero.
+\lead{Lemma 1.1 (pair sizes).} Each \(C_a\) is constant on the support.
+
+\lead{Proof of Lemma 1.1.} Suppose \(u\in P\) has nonconstant \(C_u\). We prove \(u+P\subseteq P\). Fix \(v\in P\), allowing \(u=v\). The sum cannot be zero.
 
 \par\hangindent=1.3em\hangafter=1\noindent\makebox[1.3em][l]{\color{tide}\textbullet}If \(-u-v\in P\), then \(T(u,v,-u-v)=0\) in the target and hence everywhere. For three bit pairs with \(T=0\), the sum of their three \(C\)'s is at most 3, with equality only for three singletons. Indeed a double forces both other pairs empty, and otherwise each has size at most one. The mean is 3, a contradiction.\par
 \par\hangindent=1.3em\hangafter=1\noindent\makebox[1.3em][l]{\color{tide}\textbullet}If \(u+v\) has even type, then \(B(u,v)=0\) everywhere. The same two-pair argument gives \(C_u+C_v\le2\) and equality everywhere by the mean. This already rules out \(u=v\). For distinct \(u,v\) test the triple \(u,-v,v-u\). If \(v-u\) is even type, \(B(u,-v)\) has mean 1. Under \(C_u+C_v=2\) it is at most 1 and equality requires both singletons. If \(v-u\) is odd type, the target value of \(T\) is 2. Under the same size constraint,\par
@@ -147,36 +162,44 @@ with equality only if \(C_u=C_v=1\). To see this, a double and an empty give \(T
 
 Thus \(u+v\in P\) for every \(v\in P\). Iterating from \(u\) places 0 in \(P\), impossible. This proves the claim for \(P\), hence for \(-P\) and all positions.
 
-With sizes fixed, \lead{every \(T\) is constant}. For three singletons it is 0 or 2 according as their orientations are all the same or mixed. For two singletons the only variable term is their \(B\), either 0 or 1. With fewer, it is fixed. Each target is an endpoint.
+\lead{Corollary 1.2.} With sizes fixed, every tagged triple count is constant.
+
+\lead{Proof of Corollary 1.2.} For three singletons it is 0 or 2 according as their orientations are all the same or mixed. For two singletons the only variable term is their \(B\), either 0 or 1. With fewer, it is fixed. Each target is an endpoint.
 
 \subhead{2. A period for the oriented singleton positions}
 
-If there are no singletons we are done. Otherwise reverse each sample as needed so that \(k\), the least positive singleton position, is a cut in all of them. Write \(U\) for the positions at which the bit still varies across the family including the normalized target. It is closed under negation, consists of singletons, and has no positive representative \(\le k\). If empty we are done. Throughout the rest \(g\) and \(h(a)=(x_a,x_{-a})\) without further qualification refer to the normalized \lead{target}. Even \(h\)'s are fixed for the family.
+If there are no singletons the two-part data already fix the word. Otherwise reverse each sample as needed so that \(k\), the least positive singleton position, is a cut in all of them. Write \(U\) for the positions at which the bit still varies across the family including the normalized target. It is closed under negation, consists of singletons, and has no positive representative \(\le k\). If empty we are done. Throughout the rest \(g\) and \(h(a)=(x_a,x_{-a})\) without further qualification refer to the normalized \lead{target}. Even \(h\)'s are fixed for the family.
 
-For \(u\in U\) and \(a,a+u\notin U\) we have \(g(a)=g(a+u)\). Neither fixed position can be zero, since then the other belongs to \(U\). Consider the fixed value of \(T(u,a,-a-u)\).
+\lead{Lemma 2.1 (translation).} For \(u\in U\) and \(a,a+u\notin U\) we have \(g(a)=g(a+u)\).
+
+\lead{Proof of Lemma 2.1.} Neither fixed position can be zero, since then the other belongs to \(U\). Consider the fixed value of \(T(u,a,-a-u)\).
 
 \par\hangindent=1.3em\hangafter=1\noindent\makebox[1.3em][l]{\color{tide}\textbullet}If exactly one of \(a,a+u\) is a singleton, its pair in the triple and the pair at \(u\) contribute a bit testing opposite orientation. The even pair contributes a fixed amount, so this would fix the orientation of \(u\).\par
 \par\hangindent=1.3em\hangafter=1\noindent\makebox[1.3em][l]{\color{tide}\textbullet}If both are singletons of opposite signs, \(a,-a-u\) have the same orientation. The triple count is 0 or 2 according to the sign at \(u\), again impossible.\par
 \par\hangindent=1.3em\hangafter=1\noindent\makebox[1.3em][l]{\color{tide}\textbullet}If both are singletons of equal sign, the two fixed orientations in the triple are opposite and the count is 2 whatever the orientation of \(u\). If both are even, the two values of \(g\) are zero. In both remaining cases the claimed equality holds.\par
 
-Let \(t_{-1}=n\), \(T_0=U\) and \(t_0=\gcd(n,U)\). Thus \(g\) is \(t_0\)-periodic off the multiples of \(t_0\), because adding elements of \(U\) stays off this subgroup. We record the crucial fact \(t_0\nmid k\) with details (compare BTvW Lemmas 5.5–5.8).
+\lead{Lemma 2.2 (common period).} Let \(t_{-1}=n\), \(T_0=U\) and \(t_0=\gcd(n,U)\). Then \(t_0\nmid k\) and \(g\) is \(t_0\)-periodic off the multiples of \(t_0\).
+
+\lead{Proof of Lemma 2.2.} Adding elements of \(U\) stays off this subgroup, so Lemma 2.1 gives periodicity. To see why the period cannot divide \(k\), we use the following argument (compare BTvW Lemmas 5.5–5.8).
 
 List \(U\) as \(0<m_1<\cdots<m_l<n\) and set \(c_j=\gcd(m_1,\ldots,m_j)\). We show on \(0<a<m_j\) off the multiples of \(c_j\) that \(g\) is a function of the residue modulo \(c_j\), odd under negation. For \(j=1\) this follows by reflecting about \(m_1/2\), using the preceding translation rule and oddness. In the step let \(c=c_{j-1}\), \(d=m_j\). On \(0<a<d\) off multiples of \(c\) the old description modulo \(c\) still holds. Subtract \(m_{j-1}\) repeatedly when necessary, using the translation rule since all members of \(U\) below \(d\) are multiples of \(c\). Reflecting \(a\) to \(d-a\) whenever both avoid multiples of \(c\) now shows the old odd residue function is invariant under the step \(d\bmod c\) between nonzero residues. Indeed each nonzero residue has a representative below \(d\). Each orbit of this step is a coset modulo \(\gcd(c,d)\), and even after deletion of zero each nonempty orbit stays connected. The orbit containing zero therefore has value 0 on its remaining points by oddness. This proves the step and shows the newly introduced multiples have \(g=0\) in that interval. Since \(k<m_1\) and \(g(k)=1\), no \(c_j\) divides \(k\). Finally \(c_l=t_0\) by closure under negation.
 
 \subhead{3. Transport across changes in even positions}
 
-Define \(T_{i+1}\) to consist of \(x\) not divisible by \(t_i\) for which some \(y_i\in T_i\) gives \lead{distinct even} \(h(x),h(x+y_i)\). Set \(t_{i+1}=\gcd(t_i,T_{i+1})\), retaining \(t_i\) for the empty set. Use periodic residues throughout. Our invariants at level \(i\) are
+\lead{Definition 3.1.} Define \(T_{i+1}\) to consist of \(x\) not divisible by \(t_i\) for which some \(y_i\in T_i\) gives \lead{distinct even} \(h(x),h(x+y_i)\). Set \(t_{i+1}=\gcd(t_i,T_{i+1})\), retaining \(t_i\) for the empty set. Use periodic residues throughout. Our invariants at level \(i\) are
 \[
  P_i:\ g\text{ has period }t_i\text{ off }t_i\mathbb Z,\quad
  Q_i:\ h\text{ has period }t_{i-1}\text{ off }t_i\mathbb Z,\quad
  t_i\nmid k .
 \]
-All hold at 0. Assume them through level \(i\). The main step is
+All hold at 0. Assume them through level \(i\). The next lemma moves a known sign across a change of even type.
+
+\lead{Lemma 3.2 (transport).} Under these hypotheses,
 \[
  R_i:\quad x\in T_{i+1},\quad t_i\nmid z,\quad g(z)\ne0
  \quad\Longrightarrow\quad g(x+z)=g(z).
 \]
-Choose predecessors \(y_0\in U,y_1,\ldots,y_i,y_{i+1}=x\) so \(y_j\) has the defining change along \(y_{j-1}\) for \(1\le j\le i+1\). Neither \(x\) nor \(x+z\) is divisible by \(t_i\), since the residue \(-z\) has odd type throughout by \(P_i\). All bits at \(z,x,x+z\) and their translates by multiples of \(t_i\) are fixed across the family, as \(U\subseteq t_0\mathbb Z\subseteq t_i\mathbb Z\).
+\lead{Proof of Lemma 3.2.} Choose predecessors \(y_0\in U,y_1,\ldots,y_i,y_{i+1}=x\) so \(y_j\) has the defining change along \(y_{j-1}\) for \(1\le j\le i+1\). Neither \(x\) nor \(x+z\) is divisible by \(t_i\), since the residue \(-z\) has odd type throughout by \(P_i\). All bits at \(z,x,x+z\) and their translates by multiples of \(t_i\) are fixed across the family, as \(U\subseteq t_0\mathbb Z\subseteq t_i\mathbb Z\).
 
 Here is a fixed-degree proof. Write \(L=t_{i-1}\), \(t=t_i\) and \(d=y_i\bmod L\), so \(0<d<L\) and \(t\mid d\). Negating the entire chain through \(y_i\) is allowed, since \(U=-U\) and the later defining changes concern even positions. Call a residue modulo \(t_{i-1}\) available if it is the residue of an element of \(T_i\). Thus both \(d\) and \(L-d\) are available.
 
@@ -192,7 +215,7 @@ Prove this by induction. At \(i=0\) use the representative \(d\in U\), which nec
 
 \minor{3.2 Tagged test and its two outcomes}
 
-Take a chain from 3.1. Let \(a>0\) satisfy \(t\nmid a\) and \(h(a),h(a+d)\) distinct even. Choose \(b>0\) a singleton off \(t\mathbb Z\), with
+Take a chain from Section 3.1. Let \(a>0\) satisfy \(t\nmid a\) and \(h(a),h(a+d)\) distinct even. Choose \(b>0\) a singleton off \(t\mathbb Z\), with
 \[
  y_0+\cdots+y_i+a+b<n.
 \]
@@ -233,21 +256,25 @@ The point \(w=s\) lies in row \(s\) and is admissible since \(0<s<t\le L-d\). If
 \[
  (h(w'),h(w'+d'))=(h(a'),h(a'+d')) ,
 \]
-since row \(r\) is even. Its forced blocks overlap, again impossible. For \(2D=M\) use the extra saving of 3.1. Choose any \(0<w<L-d=d\) in row \(s\). Now \(b=w+d-a>0\) because \(a<d\), and \(b\equiv z\pmod t\) because \(t\mid d\). The parts before \(p\) sum to at most \((n-2L+d)+(w+d)=n-L+w<n\). Formula (1) forces \(h(w+d)=h(a)\), contradicting (2). This proves \(R_i\) in every case.
+since row \(r\) is even. Its forced blocks overlap, again impossible. For \(2D=M\) use the extra saving of Section 3.1. Choose any \(0<w<L-d=d\) in row \(s\). Now \(b=w+d-a>0\) because \(a<d\), and \(b\equiv z\pmod t\) because \(t\mid d\). The parts before \(p\) sum to at most \((n-2L+d)+(w+d)=n-L+w<n\). Formula (1) forces \(h(w+d)=h(a)\), contradicting (2). This proves \(R_i\) in every case.
 
 \subhead{4. Descent and termination}
 
-For every \(x\in T_{i+1}\), its negative is also available as a residue modulo \(t_i\), by taking \(-x-y_i\). In the group modulo \(t_i\), let \(F\) be the nonzero singleton residues, with their signs. By \(R_i\) translation by each generator \(x\) sends \(F\) into itself with the same signs. Hence \(F\) is a union of cosets of the subgroup generated by all such \(x\), with constant sign on each. The subgroup itself cannot meet \(F\), since \(0\notin F\). This proves \(t_{i+1}\nmid k\) and \(P_{i+1}\), including the even residues outside that subgroup.
+\lead{Lemma 4.1 (descent).} The transport identity \(R_i\) propagates all three invariants to level \(i+1\).
+
+\lead{Proof of Lemma 4.1.} For every \(x\in T_{i+1}\), its negative is also available as a residue modulo \(t_i\), by taking \(-x-y_i\). In the group modulo \(t_i\), let \(F\) be the nonzero singleton residues, with their signs. By \(R_i\) translation by each generator \(x\) sends \(F\) into itself with the same signs. Hence \(F\) is a union of cosets of the subgroup generated by all such \(x\), with constant sign on each. The subgroup itself cannot meet \(F\), since \(0\notin F\). This proves \(t_{i+1}\nmid k\) and \(P_{i+1}\), including the even residues outside that subgroup.
 
 For \(t_{i+1}\nmid a\), translation by \(y\in T_i\) preserves \(h(a)\). For singletons this follows from \(P_{i+1}\). For an even position \(a\), \(P_{i+1}\) shows that \(a+y\) is even too, so a change would put \(a\) in \(T_{i+1}\subseteq t_{i+1}\mathbb Z\). The period \(t_{i-1}\) is already available by \(Q_i\). These steps generate \(t_i\mathbb Z\) while staying off multiples of \(t_{i+1}\), proving \(Q_{i+1}\).
 
-Every nonempty new \(T_{i+1}\) strictly decreases \(t_i\), so eventually the set is empty. The last \(Q_{i+1}\) gives a period \(m=t_i=t_{i+1}\) for \(h\) outside \(m\mathbb Z\), with \(1<m<n\), since \(m\nmid k\) and \(U\ne\varnothing\). Every sample agrees there with the target, because \(U\subseteq m\mathbb Z\).
+\lead{Conclusion of the proof of Theorem I.1.} Every nonempty new \(T_{i+1}\) strictly decreases \(t_i\), so eventually the set is empty. The last \(Q_{i+1}\) gives a period \(m=t_i=t_{i+1}\) for \(h\) outside \(m\mathbb Z\), with \(1<m<n\), since \(m\nmid k\) and \(U\ne\varnothing\). Every sample agrees there with the target, because \(U\subseteq m\mathbb Z\).
 
-Put \(q=n/m\). Each sample is consequently a composition product \(\delta_Y\circ\epsilon\) with \lead{the same} inner word \(\epsilon\) given by the cuts in \((0,m)\). The outer cuts are \(j\) with \(jm\in Y\). For every partition \(\mu\vdash q\) the coordinate at \(m\mu\) is exactly \(v_{\delta_Y}(\mu)\), so the same convex identity holds for the outer words. Since \(q<n\), strong induction on \(n\) applies, the case \(n=1\) being immediate. All the outer vectors coincide. By BTvW Theorem 4.1 their compositions differ by reversals of factors. Appending the same inner factor preserves equivalence by the same theorem, keeping that last factor unchanged. Corollary 4.2 identifies this with equality of the original vectors. For clarity, the last implication follows by the substitution \(h_j\mapsto R_{\epsilon^{\odot j}}\) in the outer ribbon expansion, where \(\odot\) merges adjacent endpoints. Repeated use of \(R_\alpha R_\beta=R_{\alpha\cdot\beta}+R_{\alpha\odot\beta}\) shows that this ring homomorphism sends \(R_\delta\) to \(R_{\delta\circ\epsilon}\). Indeed inclusion-exclusion cancels exactly the terms in which one of the prescribed outer boundaries is merged. Hence \(R_\delta=R_{\delta'}\) implies \(R_{\delta\circ\epsilon}=R_{\delta'\circ\epsilon}\). The number of cuts is known from the two-part coordinates. Reversals made during normalization preserve every vector. This completes the induction.
+Put \(q=n/m\). Each sample is consequently a composition product \(\delta_Y\circ\epsilon\) with \lead{the same} inner word \(\epsilon\) given by the cuts in \((0,m)\). The outer cuts are \(j\) with \(jm\in Y\). For every partition \(\mu\vdash q\) the coordinate at \(m\mu\) is exactly \(v_{\delta_Y}(\mu)\), so the same convex identity holds for the outer words. Since \(q<n\), strong induction on \(n\) applies, the case \(n=1\) being immediate. All the outer vectors coincide. By BTvW Theorem 4.1 their compositions differ by reversals of factors. Appending the same inner factor preserves equivalence by the same theorem, keeping that last factor unchanged. Corollary 4.2 identifies this with equality of the original vectors. The last implication follows by the substitution \(h_j\mapsto R_{\epsilon^{\odot j}}\) in the outer ribbon expansion, where \(\odot\) merges adjacent endpoints. Repeated use of \(R_\alpha R_\beta=R_{\alpha\cdot\beta}+R_{\alpha\odot\beta}\) shows that this ring homomorphism sends \(R_\delta\) to \(R_{\delta\circ\epsilon}\). Indeed inclusion-exclusion cancels exactly the terms in which one of the prescribed outer boundaries is merged. Hence \(R_\delta=R_{\delta'}\) implies \(R_{\delta\circ\epsilon}=R_{\delta'\circ\epsilon}\). The number of cuts is known from the two-part coordinates. Reversals made during normalization preserve every vector. This completes the induction.
 
 \subhead{5. Explicit integral dual construction and inheritance}
 
-Start on the family of all compositions of size \(n\). In §1 each equality is imposed by minimizing an affine integral form on the surviving family. First fix all even target sizes by their endpoint bounds. For all triples with all three signs positive impose \(T=0\), then maximize the sum of sizes there. For all \(u,v\in P\) with even sum impose \(B(u,v)=0\) via the linear expression for \(B\) above, then maximize \(C_u+C_v\), then use the test at \(v-u\) for distinct \(u,v\). The closure argument fixes every remaining size. Fix all tagged triple counts at the target endpoints. In §§2–4 recompute \(U\) on the survivors. If a tested tagged count has two values, take the target endpoint and restart with the smaller family. Otherwise the proof gives a common inner factor, and the tests on the outer family lift by \(\mu\mapsto m\mu\). Thus the procedure terminates using only the indicated linear forms. At each restart the orientation convention only chooses representatives. No test depends on choosing a representative of a reversal pair.
+\lead{Proposition 5.1 (integral separation).} Each class is the unique minimizing class for an integral linear form on coarsening vectors.
+
+\lead{Proof of Proposition 5.1.} Start with all compositions of size \(n\). In §1 each equality is imposed by minimizing an affine integral form on the surviving family. First fix all even target sizes by their endpoint bounds. For all triples with all three signs positive impose \(T=0\), then maximize the sum of sizes there. For all \(u,v\in P\) with even sum impose \(B(u,v)=0\) via the linear expression for \(B\) above, then maximize \(C_u+C_v\), then use the test at \(v-u\) for distinct \(u,v\). The closure argument fixes every remaining size. Fix all tagged triple counts at the target endpoints. In §§2–4 recompute \(U\) on the survivors. If a tested tagged count has two values, take the target endpoint and restart with the smaller family. Otherwise the proof gives a common inner factor, and the tests on the outer family lift by \(\mu\mapsto m\mu\). Thus the procedure terminates using only the indicated linear forms. At each restart the orientation convention only chooses representatives. No test depends on choosing a representative of a reversal pair.
 
 Subtract each form's value on the target and choose its sign to make it nonnegative on the family then under consideration. Use \(v((n))=1\) for constants. If the resulting tests in order are \(L_1,\ldots,L_s\), take \(B>1+ \max_{i,Y}|L_i(v_Y)|\) integral and \(L=\sum_i B^{s-i}L_i\). Its first nonzero digit is positive off the class and dominates all subsequent digits. This is an integral separator on the unsigned vectors.
 
@@ -259,17 +286,95 @@ For \(r=1+|X|\), write \(L=\sum l_\lambda v(\lambda)\). In the Hall pairing take
 \]
 Here \(m_\lambda\) is monomial, dual to \(h_\lambda\). On ribbons with \(r\) parts the pairing is \(L\). On the others the extra hook dominates since \(\sum_\lambda v_Y(\lambda)\le2^{n-1}\). Thus \([F_Y]f=\langle f,R_Y\rangle\) is zero exactly on the target class, positive elsewhere. Reversal preserves the separator, and \(\omega f\) separates the transpose class because \(\omega\) permutes the ribbons. The substitution above lifts equalities of outer factors and the tests in §4 lift their separation on a common-inner-factor family. Ordinary multiplication satisfies \(R_\alpha R_\beta=R_{\alpha\cdot\beta}+R_{\alpha\odot\beta}\). For two nonempty words their lengths differ, so this product is never an extreme ray. For a partition word \(\lambda\) of the row lengths the top-length coarsening coordinate is 1, all other coordinates at that length zero. This gives a further optional first test after fixing length. Transposition gives the column version. Neither the proof nor the separator needs a dominance comparison to distinguish words with the same row and column partitions.
 
-\subhead{6. A sharp bound on how many parts are needed}
+\subhead{6. How many parts does exposure require?}
 
-Let \(\Omega(n)\) count prime factors with multiplicity. Shields [S, Theorem 1.1] proved that the coordinates of length at most \(B(n)\le\Omega(n)+2\) determine the coarsening vector. The proof above shows more for the cutoff \(\Omega(n)+2\): the projection to these coordinates still puts all distinct coarsening vectors in exposed position. In particular, in prime degree the coordinates of length at most three suffice.
+A two-part coordinate sees a cut and its reflection together. Seeing the size of every such pair may distinguish all the classes and still leave one of them halfway between two others. We begin by separating these questions.
 
-Indeed the only tests in §5 above length three are the tagged tests at level \(i\), of length \(i+4\). Whenever one is used,
+\lead{Definition 6.1 (depth).} Write \(G_X[\lambda]=v_X(\lambda)\) and let \(\pi_D\) retain the coordinates with at most \(D\) parts. The least positive \(D\) for which equal projections imply equal vectors is \(d_{\rm sep}(n)\). For \(d_{\rm exp}(n)\) require, for each class, an integral linear functional of \(\pi_D\) attaining its strict maximum precisely on that class. We take the unsigned hull over all cut sets unless a cut count is specified.
+
+\lead{Definition 6.2 (admissible chains).} Put \(B(n)=\min(n,2)\) for \(n\le4\). For \(n\ge5\) start at three and take the largest value \(4+L\) offered by any of the following equivalent rules, retaining three if there is no offer.
+
+\lead{(i) Periods.} Choose \(4\le p_0\mid p_1\mid\cdots\mid p_L\mid n\) with strict increases, and put \(p_{L+1}=n\). Require \(n/p_L\ge3\). Among the ratios \(r_j=p_j/p_{j-1}\) for \(1\le j\le L\) there are no adjacent twos, and \(r_1\ne2\) if \(p_0=4\) and \(L>0\).
+
+\lead{(ii) Products.} Factor \(n=e r_1\cdots r_L s\) with \(e\ge4\), \(s\ge3\) and \(r_j\ge2\), subject to the same restrictions with \(e=p_0\). The successive partial products recover (i).
+
+\lead{(iii) Divisibility.} Choose \(e\mid d\mid n\) with \(e\ge4\) and \(n/d\ge3\). Allow the product of the ratios to divide \(D=d/e\) under the same restrictions. Absorb unused factors into \(s\) to recover (ii). This is the arithmetic bound of Johnny Shields [S, Definition 7.3].
+
+\lead{(iv) Prime counts.} For each such \(e,d\), write \(D=2^a m\) with \(m\) odd, put \(b=\Omega(m)\), counting prime factors with multiplicity, and let \(\delta\) be zero for \(e=4\) and one otherwise. Use the length
 \[
- n=t_{-1}>t_0>t_1>\cdots>t_i>1
+ L=a+b-\left\lceil\frac{\max(0,a-b-\delta)}{3}\right\rceil .
 \]
-is a chain of divisors. Strictness comes from the nonempty defining changes, and \(t_i\nmid k\). Thus \(\Omega(n)\ge i+2\). Tests on the smaller outer word are lifted without increasing their lengths. This proves the upper bound. Sharpness below is uniform as a function of \(\Omega(n)\) alone. For an individual degree \(n\), a smaller cutoff can suffice. Here the projection concerns the unsigned coarsening vectors, before the extra hook term used to pass to signed ribbon coordinates.
 
-\lead{The cutoff is attained at every depth.} Shields [S, Theorems 1.3 and 7.6] gives pairs in the degrees \(n=5\cdot6^r\) that first differ at length \(2r+3=\Omega(n)+2\). The following family attains the cutoff at every length \(d+4\ge4\), in the degrees \(n=7\cdot3^{d+1}\). For each \(d\ge0\) take \(n=7\cdot 3^{d+1}\), \(m_{-1}=n\), \(m_j=7\cdot 3^{d-j}\) for \(0\le j\le d\), and \(H_j=m_j\mathbb Z/n\mathbb Z\). Define two cut sets \(X,Y\) as follows, with no other cuts.
+\lead{Proof of the formula in Definition 6.2(iv).} At most \(b\) ratios contain an odd prime. If \(c\) others are powers of two greater than two, the number \(u\) of single twos is at most \(b+c+\delta\), and \(u+2c\le a\). Thus \(3L\le 2a+4b+\delta\) and \(L\le a+b\). To attain these bounds after rounding, take the \(b\) odd primes separately. With \(x=\max(0,a-b-\delta)\), form \(\lfloor x/3\rfloor\) fours and one further four if \(x\) leaves remainder two. Place single twos in the gaps after these separators and the odd primes, allowing a leading two exactly when \(\delta=1\). Use as many remaining twos as fit. Only a remainder of one can leave a factor unused. This gives the displayed length. The same optimum is Shields [S, (7.1) and Lemma 7.2], in the form \(\min\{a+b,\lfloor(2a+4b+\delta)/3\rfloor\}\).
+
+\lead{Theorem A (exact depth).} For every \(n\ge5\),
+\[
+ d_{\rm sep}(n)=d_{\rm exp}(n)=B(n).
+\]
+
+\lead{Theorem B (the small degrees).} For every positive \(n\) the unrestricted exposure depth is \(\max\{B(n),\min(n,3)\}\). With the number of cuts fixed, \(B(n)\) always suffices.
+
+\lead{Theorem C (unit difference).} For each chain in (i), put \(t=n-\sum_{j=0}^L p_j\). There exist two cut sets of the same size with equal projections through \(L+3\) parts and
+\[
+ G_X[\lambda]-G_Y[\lambda]=(-1)^{L+1},
+ \qquad \lambda=(1,1,t-2,p_0,\ldots,p_L)
+\]
+where the parts may be sorted. In particular the first difference survives reduction modulo every prime.
+
+\minor{6.1 The upper bound}
+
+\lead{Lemma 6.3 (period restrictions).} Each use of the tagged test in §3.2 at level \(i\) supplies an admissible chain of length \(i\).
+
+\lead{Proof of Lemma 6.3.} Read \(t_i,\ldots,t_0\) in increasing order. The decreases in §4 are strict whenever a new change is available. Four restrictions determine which chains can actually occur.
+
+First, \(n/t_0\ge3\). A variable singleton at a multiple of \(t_0\) must be distinct from its negative modulo \(n\). Second, \(t_i\ge4\). The signed residue of \(k\) is nonzero and distinct from its negative modulo \(t_i\) by \(P_i\). A period of three would therefore orient both nonzero residues, leaving no even position for the test.
+
+Third, consecutive ratios of two would give successive periods \(4a,2a,a\). In the change producing the last period, \(x\) is an odd multiple of \(a\) and the preceding step \(y\) is \(2a\) modulo \(4a\). Hence \(x+y\equiv-x\pmod{4a}\). The period \(4a\) of the pair off multiples of \(2a\) and symmetry of even pairs contradict the change. Finally, for an innermost period four preceded by eight, the only available even residue off multiples of four is two. Now \(x\equiv2\pmod4\) and \(y\equiv4\pmod8\) again give \(x+y\equiv-x\pmod8\). These are the two ratio restrictions of Johnny Shields [S, Lemma 7.1].
+
+\lead{Corollary 6.4 (exposure bound).} The integral tests in §5 need at most \(B(n)\) parts for \(n\ge5\).
+
+\lead{Proof of Corollary 6.4.} The local tests use at most three parts. The tagged test uses \(i+4\), which Lemma 6.3 permits. Passing to the outer word in §4 preserves the number of parts. A chain for the outer degree lifts by multiplying its final quotient by the inner degree, so the same budget is available at every step. The construction with successively dominant integer weights now exposes each class. This is the direct exposure argument communicated by Johnny Shields.
+
+\minor{6.2 Two words on a chain}
+
+\lead{Construction 6.5.} Take the following common cuts between zero and \(n\), reading each congruence with its indicated modulus.
+\[
+ x\equiv1\pmod{p_0},\qquad x\equiv\pm2\pmod{p_1},\qquad
+ x\equiv\pm p_j\pmod{p_{j+2}}\quad(0\le j<L).
+\]
+Add just \(p_L\) to \(X\) and just \(n-p_L\) to \(Y\). The restrictions imply \(p_0+4<p_1\) and \(2p_j+p_{j+1}<p_{j+2}\) for \(j<L\). Also \(\sum_{j=0}^L p_j<2p_L\), so \(t>p_L\).
+
+\lead{Example 6.6.} At \(n=12\), the single period four gives \(B(12)=4\). The common cuts are \(1,2,5,9,10\). Add four or eight. The three-part data agree, but for \((1,1,6,4)\) the counts are zero and one. In the second word the unique order is \((1,1,6,4)\) itself. At \(n=180\) the chain \(5,10,30,60\) gives \(t=75\) and \(B(180)=7\). The partition with parts \(1,1,73,5,10,30,60\) has counts 89 and 88. This is the first degree allowing three ratios. With \(e=4\) the ratios cost at least \(3\cdot2\cdot3\), and with \(e\ge5\) they cost at least \(2\cdot3\cdot2\), before multiplying by \(s\ge3\).
+
+\lead{Lemma 6.7 (short orders).} The two words agree through \(L+3\) parts.
+
+\lead{Proof of Lemma 6.7.} Group the possible proper visits of a valid order into \(L+3\) categories. Use the nonzero multiples of \(p_L\), the \(L\) layers of multiples of \(p_j\) outside multiples of \(p_{j+1}\), and the two outer residue pairs \(\pm1,\pm2\) modulo \(p_0\). With only \(L+2\) visits some category is missed. Choose the first missed category in this list, reading the layers from large to small periods.
+
+If the top is missed keep the order. For a missed layer \(j\), split at all multiples of \(p_{j+1}\) visited, including the endpoints. Reverse the sequence of blocks, keeping the order inside each block. The boundary visits are negated, exchanging the two top cuts and preserving all symmetric layers. Every interior visit lies outside multiples of \(p_j\) and moves by a multiple of \(p_{j+1}\), a period there. If the outer pair \(\pm1\) is missed reverse the entire order. If \(\pm2\) is missed reverse blocks at multiples of \(p_0\), since the remaining outside cuts have period \(p_0\). In each case the categories visited are preserved with multiplicity, and the same operation recovers the original order. This proves the equality.
+
+\lead{Proof of Theorem C.} To see the sign, label the two ones. Write \(A_k=(1,1,t-2,p_0,\ldots,p_{k-1})\) and let \(N_k(z)\) count its labelled orders whose proper partial sums translated by \(z\) are cuts of \(X\). The sum \(S_k\) of \(A_k\) is divisible by \(p_k\). No nonempty proper sublist sums to a multiple of \(p_k\). Indeed, without \(t-2\) its sum is at most \(2+\sum_{j<k}p_j<p_k\), by induction from \(p_0>2\) and doubling. Otherwise take the complement. In particular the interior visits avoid the top cuts for shifts by a multiple of \(p_k\).
+
+At \(k=0\) only the two orders starting with both ones work at shift zero. At shift \(p_0\) even those fail, since \(p_0+2\) is absent. Any other order visits a translate of \(t-1\), congruent to \(-1\) modulo \(p_0\). Thus \(N_0(0)-N_0(p_0)=2\).
+
+Insert \(p_k\) for \(k<L\) and compare shifts zero and \(p_{k+1}\). Interior insertions give identical contributions because every proper visit stays off multiples of \(p_k\) and the cut rule there has period \(p_{k+1}\). For a first insertion the initial cut \(p_k\) is present only at shift zero. For a last insertion the cut \(S_k\) is present only at shift \(p_{k+1}\), since \(S_k\equiv-p_k-p_{k+1}\pmod{p_{k+2}}\). The strict inequalities in Construction 6.5 exclude both spurious coincidences. The remaining proper visits obey the same period. Subtracting the two counts gives
+\[
+ N_{k+1}(0)-N_{k+1}(p_{k+1})=N_k(p_k)-N_k(0).
+\]
+Finally insert \(p_L\) and compare \(X\) with \(Y\) at shift zero. Again interior insertions cancel. Only \(X\) admits a first insertion and only \(Y\) a last one. The labelled difference is therefore \(N_L(p_L)-N_L(0)=2(-1)^{L+1}\). Since \(t-2\equiv-2\pmod{p_0}\) and \(t>p_L\ge4\), only the ones repeat. Dividing by two proves the formula.
+
+\minor{6.3 Closing the bounds}
+
+\lead{Proof of Theorem A.} Exposure implies separation. If \(B(n)>3\), apply Theorem C to a longest chain. For \(B(n)=3\) compare \(\{1,2\}\) and \(\{1,n-2\}\). The same two reflected pairs occur, while the three gaps are \(1,1,n-2\) and \(1,n-3,2\), respectively. Together with Corollary 6.4 this proves both equalities.
+
+\lead{Proof of Theorem B.} In degree one there is just one point. In degree two the two points have two-part coordinate zero and one. For \(n=3,4\), the two-part data specify the number of chosen endpoints and, for four, the central bit. These determine the word up to reflection. Yet
+\[
+ 2\pi_2 v_{\{1\}}=\pi_2 v_{\varnothing}+\pi_2 v_{\{1,n-1\}} .
+\]
+The endpoint counts are one, zero and two in that order. The three-part coordinate at \((1,1,n-2)\) breaks the equality. In degree four the sum of three-part counts is \(\binom{|X|}{2}\), so the first two moments force a common cut count in every convex representation. At fixed count the possible two-part vectors form a singleton or the endpoints of a segment. This proves exposure at depth three in both degrees and sufficiency of two at fixed count. Theorem A covers the remaining cases.
+
+\minor{6.4 A family attaining the uniform bound}
+
+\lead{Example 6.8 (uniform sharpness).} Since each factor contributes at least one prime, \(B(n)\le\Omega(n)+2\) for \(n\ge5\). Shields [S, Theorems 1.3 and 7.6] gives pairs in the degrees \(n=2\cdot6^r\) and \(n=5\cdot6^r\) that first differ by one, at length \(2r+2\) and \(2r+3\) respectively. In the second family the length equals \(\Omega(n)+2\). The following family attains the cutoff at every length \(d+4\ge4\), in the degrees \(n=7\cdot3^{d+1}\). For each \(d\ge0\) take \(n=7\cdot 3^{d+1}\), \(m_{-1}=n\), \(m_j=7\cdot 3^{d-j}\) for \(0\le j\le d\), and \(H_j=m_j\mathbb Z/n\mathbb Z\). Define two cut sets \(X,Y\) as follows, with no other cuts.
 
 \par\hangindent=1.3em\hangafter=1\noindent\makebox[1.3em][l]{\color{tide}\textbullet}In \(H_0\), take only \(m_0\) in \(X\) and only \(-m_0\) in \(Y\).\par
 \par\hangindent=1.3em\hangafter=1\noindent\makebox[1.3em][l]{\color{tide}\textbullet}In layer \(H_j\setminus H_{j-1}\), \(1\le j\le d\), take in both words exactly the residues \(\pm4m_j\bmod 9m_j\).\par
@@ -288,64 +393,31 @@ At length \(d+4=\Omega(n)+2\) take the parts
 \[
  m_0,m_1,\ldots,m_d,2,1,(n+1)/2 .
 \]
-They are distinct and sum to \(n\). The two counts differ by \lead{one}. To check it directly use the two lists of §3.2 with \(y_j=m_j,\ a=2,\ b=1\). The prescribed residues give the prefix rules. Indeed \(m_j\) is absent and \(4m_j\) present for \(j\ge1\). The same change occurs from \(2\) to \(9\). At \(3\) and \(10\) both states are empty. The early-stop orders correspond by interchanging the consumed prefixes. All the \(y_j\)'s in the remaining orders are forced onto the side of \(y_0\), so the six-completion formula with \(A=0,B=1,C=D=0\) gives \(v_X-v_Y=-1\). This proves sharpness and supplies explicit examples where any fixed cutoff in the number of parts loses information.
+They are distinct and sum to \(n\). The two counts differ by \lead{one}. To check it directly use the two lists of §3.2 with \(y_j=m_j,\ a=2,\ b=1\). The prescribed residues give the prefix rules. Indeed \(m_j\) is absent and \(4m_j\) present for \(j\ge1\). The same change occurs from \(2\) to \(9\). At \(3\) and \(10\) both states are empty. The early-stop orders correspond by interchanging the consumed prefixes. All the \(y_j\)'s in the remaining orders are forced onto the side of \(y_0\), so the six-completion formula with \(A=0,B=1,C=D=0\) gives \(v_X-v_Y=-1\). Thus no fixed number of parts suffices in all degrees.
 
-\subhead{7. Interface to the integer certificates}
+\subhead{7. Dominance and the other substitution direction}
 
-\lead{Cut rigidity.} The first Lean module uses slightly stronger direct tests for §1. For a positive pair \(u,v\) of the target, write \(x,y,z,w\) for the \lead{bit pairs} of a sample at \(u,v,u+v,v-u\). Write \(c_x\) for the size of a pair, \(T=T(u,v,-u-v)\), \(T'=T(u,-v,v-u)\). At a triangle containing 0 extend \(T(a,-a,0)=C_a\), by idempotence, so the \(u=v\) case needs no new statistic. For each possible nonpositive state of the \lead{target} at \(u+v\), the corresponding inequality on the sample is
+\lead{Proposition 7.1 (support endpoints).} Let \(\rho\) be the sorted row lengths of a ribbon and \(\kappa\) the sorted column lengths. The least and greatest Schur-support partitions in dominance order are \(\rho\) and \(\kappa'\), both with coefficient one.
 
-\begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.68\linewidth}@{}}\toprule
-\textbf{\color{tide}State} & \textbf{\color{tide}Inequality}\\ \midrule
-negative singleton & \(c_x+c_y+c_z\le 3T+3\)\\
-empty & \(5(c_x+c_y)+T'\le15T+11+c_w\)\\
-double & \(20(c_x+c_y)+T'+30c_z\le15T+71+c_w\)\\
-\bottomrule\end{tabular}
-\end{center}
+\lead{Proof of Proposition 7.1.} Sorting after a merge gives a strictly dominating partition. In \(h_\mu\) only \(s_\lambda\) with \(\lambda\unrhd\mu\) occur, and the diagonal Kostka number is one. Apply this to the coarsening expansion and then apply the conjugating involution. In a positive representation every term thus has its support in the same interval. More strongly, the hook fixes the length, so at that length the coarsening coordinates are the unit vectors of the sorted rows. The signed top coordinates and their transposes force \lead{both} sorted rows and sorted columns to be identical term by term.
 
-All are tight at the target, and equality forces \(c_x=1\). This is a table on \(4^4\) local states. For the first line use the zero-triangle observation and \(c_x+c_y+c_z\le6\) (when \(T=1\) the sum cannot be 6). For the second, if \(B(u,v)\ne0\) use \(T\ge1\), \(T'\le6\) and \(c_x+c_y\le4\). The only possible limiting value 26 on both sides would require both pairs double, which gives \(T\ge2\). If \(B=0\) use the two-pair analysis in §1 when the sum is 2, and the trivial bound \(T'\le 6\) when the sum is smaller (a size sum at most one excludes \(T'=6\)). For the third, replacing the sample's \(z\) by a double increases \(T\) by at most \(2(2-c_z)\). Apply the second inequality with the third pair empty, and use \(T\) at a double equals \(B(u,v)+c_x+c_y\). These tests can replace the first part of the separating algorithm. The module CutRigidity proves the table and the cyclic propagation for a list of samples satisfying the indicated balance identities. A positive rational combination can be converted to such a list by repeating terms. The real case uses the direct support argument in §1.
-
-\lead{Finite Farkas matrices.} In each TSV the first field has bit \(i-1\) set for a cut at \(i\), the second is the minimum integral \(\ell^1\) cost \emph{within the fiber of the same sorted original parts}, and the third is a hook correction \(H\). The remaining fields \(d_\lambda\) follow the column headers. For a representative \(a\) and any word \(b\) the exact certificate value is
-\[
- (-1)^{|S_a|+|S_b|}\sum_\lambda d_\lambda v_b(\lambda)+H[|S_a|\ne|S_b|].
-\]
-This is a pairing as in §5. Within a fiber, increasing \(\ell^1\) search adds signed unit coordinates on the difference vectors \(v_b-v_a\). Replacing a dominated column by a dominating one cannot lower any competitor's score. A penalty on the top coordinate then separates the other fibers at that length. Finally the constant and the hook correction enforce zero on the chosen class and strict positivity elsewhere. The minimum claim concerns only the first stage. The verifier drops coordinates constant on the fiber, checks the cost of the remaining coefficients, and exhausts all lower costs, which are at most two.
-
-For each degree the generator packs the coarsening columns by parity into base \(2^{18}\) integers. The magnitude bound \(H+2^{n-1}\max|d_\lambda|<2^{17}\) is checked for every row. Thus if any signed value were negative, its first negative digit from below would give a residue at least half-base. A negative packed total truncated to zero by natural subtraction would fail the tests at every other index. The Lean checker requires exactly the target digit zero, every other digit strictly between zero and half-base, and no remaining digits. The creation of the input columns from actual cut sets and the transfer from the packed arithmetic to the symmetric-function statement are external to Lean. The verifier generates the columns by a Boolean zeta transform, compares the formal inputs and row formulas, and checks every signed pairing directly on all compositions.
-
-In \lead{valid} with parameters \(N,i,a\), the zero digit is \(N-1-i\), with the least significant digit numbered zero. The representative is the least numerical mask in each class. In the following table the third column counts the arithmetic tests in the formal rows. The last column includes repeated coarsening vectors.
-
-\begin{center}\small
-\begin{tabular}{@{}lrrr@{}}\toprule
-\textbf{\color{tide}Degree and classes} & \textbf{\color{tide}Compositions} & \textbf{\color{tide}Representative pairs} & \textbf{\color{tide}All pairings}\\ \midrule
-9 with 135 classes & 256 & 18,225 & 34,560\\
-10 with 272 classes & 512 & 73,984 & 139,264\\
-11 with 528 classes & 1,024 & 278,784 & 540,672\\
-Total of 935 classes & 1,792 & 370,993 & 714,496\\
-\bottomrule\end{tabular}
-\end{center}
-
-\subhead{8. Dominance and the other substitution direction}
-
-Let \(\rho\) be the sorted row lengths of a ribbon and \(\kappa\) the sorted column lengths. The least and greatest Schur-support partitions in dominance order are \(\rho\) and \(\kappa'\), both with coefficient one. Indeed sorting after a merge gives a strictly dominating partition. In \(h_\mu\) only \(s_\lambda\) with \(\lambda\unrhd\mu\) occur, and the diagonal Kostka number is one. Apply this to the coarsening expansion and then apply the conjugating involution. In a positive representation every term thus has its support in the same interval. More strongly, the hook fixes the length, so at that length the coarsening coordinates are the unit vectors of the sorted rows. The signed top coordinates and their transposes force \lead{both} sorted rows and sorted columns to be identical term by term.
-
-For the other factor, fix an outer composition \(\delta\) of size \(q\ge2\) and vary the inner word \(\epsilon\) of size \(m\), so \(n=qm\). For \(\mu\vdash m\) with \(s=\ell(\mu)\ge2\),
+\lead{Proposition 7.2 (inner coordinates).} Fix an outer composition \(\delta\) of size \(q\ge2\) and vary the inner word \(\epsilon\) of size \(m\), so \(n=qm\). For \(\mu\vdash m\) with \(s=\ell(\mu)\ge2\),
 \[
  v_{\delta\circ\epsilon}(\mu\cup\{n-m\})
   = (s-1+[1\in S_\delta]+[q-1\in S_\delta])v_\epsilon(\mu).
 \]
-Remove the unique part \(n-m\), which exceeds every part of \(\mu\). The remaining inner order must have each partial sum in \(S_\epsilon\), and inserting the distinguished part at an internal gap works at every such gap because its length is a multiple of \(m\). The two exterior insertions are allowed exactly by the indicated outer cuts, even when \(q=2\) and these test the same bit. This is the insertion mechanism of BTvW Lemma 4.7, with both endpoint choices counted. In particular for \(q=2\) the cut at \(m\) must be counted twice. The one-part inner coordinate is the constant 1. Consequently an inner separator also lifts on the fixed-outer family by dividing by the displayed positive constants and clearing denominators. A size-one factor acts as the identity. These two restricted lifts illustrate the role of the common-factor step. Global exposure in the full cone follows from §§1–5.
+\lead{Proof of Proposition 7.2.} Remove the unique part \(n-m\), which exceeds every part of \(\mu\). The remaining inner order must have each partial sum in \(S_\epsilon\), and inserting the distinguished part at an internal gap works at every such gap because its length is a multiple of \(m\). The two exterior insertions are allowed exactly by the indicated outer cuts, even when \(q=2\) and these test the same bit. This is the insertion mechanism of BTvW Lemma 4.7, with both endpoint choices counted. In particular for \(q=2\) the cut at \(m\) must be counted twice. The one-part inner coordinate is the constant 1. Consequently an inner separator also lifts on the fixed-outer family by dividing by the displayed positive constants and clearing denominators. A size-one factor acts as the identity. These two restricted lifts illustrate the role of the common-factor step. Global exposure in the full cone follows from §§1–5.
 
 \major{Part II. Ribbon positivity for ordered graphs}
 
 \subhead{Ordered graphs and the two heads}
 
-Write \(V=\{0,\ldots,n-1\}\). An ordered unit interval graph is given by a nondecreasing list \(i\le e_i<n\). An edge \(ij\), with \(i<j\), is present exactly when \(j\le e_i\). We write the area word \(e_i-i\) from left to right. Induced subgraphs inherit the order and are then renumbered. The unicellular LLT function is
+\lead{Definition II.1.} Write \(V=\{0,\ldots,n-1\}\). An ordered unit interval graph is given by a nondecreasing list \(i\le e_i<n\). An edge \(ij\), with \(i<j\), is present exactly when \(j\le e_i\). We write the area word \(e_i-i\) from left to right. Induced subgraphs inherit the order and are then renumbered. The unicellular LLT function is
 \[
  L_G(x;q)=\sum_{\kappa:V\to\mathbb N_{>0}}
  q^{\#\{ij\in E:i<j,\ \kappa(i)<\kappa(j)\}}\prod_{i\in V}x_{\kappa(i)} .
 \]
-We use its symmetry, including on induced subgraphs. For background on these functions see Kiem and Lee (2024) and Wang (2025), following Definition 2.4. A graph \lead{passes} if every coefficient in \(q\) belongs to the real nonnegative span of the connected ribbon Schur functions in degree \(n\).
+We use symmetry both for the graph and for its induced subgraphs. For background on these functions see Kiem and Lee (2024) and Wang (2025), following Definition 2.4. A graph \lead{passes} if every coefficient in \(q\) belongs to the real nonnegative span of the connected ribbon Schur functions in degree \(n\).
 
 For cuts \(S\subseteq\{1,\ldots,n-1\}\), take the consecutive gaps as the parts of \(\alpha\). Write \(R_S=r_\alpha\), and \(h_\beta=\prod_i h_{\beta_i}\) for complete homogeneous functions. Inclusion-exclusion at the boundaries gives
 \[
@@ -355,13 +427,13 @@ For cuts \(S\subseteq\{1,\ldots,n-1\}\), take the consecutive gaps as the parts 
 \]
 Here the dot concatenates and \(\odot\) merges the touching parts. The second identity follows by retaining or deleting the joining cut. In the standard tableau description, a ribbon's Schur coefficients count tableaux of exact descent set \(S\). Thus the hook indexed by \(j\) cells below its corner has coefficient \([|S|=j]\), since those cells must hold precisely \(S+1\). These conventions also give the Hall duality with fundamental coefficients used below.
 
-\lead{Theorem (forbidden subgraphs).} A graph is a disjoint union of Wang's two-headed melting lollipops if and only if it avoids the five ordered induced area words
+\lead{Theorem II.1 (forbidden subgraphs).} A graph is a disjoint union of Wang's two-headed melting lollipops if and only if it avoids the five ordered induced area words
 \[
  12110,\quad 22210,\quad 122110,\quad 232210,\quad 323210 .
 \]
-Each such graph passes by Victor Wang, Definition 4.1 and Theorem 4.3, and the product rule. The equivalence concerns the shape of the graph. Passing itself is a broader condition, as the union examples below show.
+Each such graph passes by Wang's Theorem 4.3 and the product rule. The equivalence concerns the shape of the graph. Passing itself is a broader condition, as the union examples below show.
 
-On a component \([l,r]\), take \(l\le s\le a\le b\le t\le r\). For \(l\le x<y\le r\) the edge rule is the disjunction
+\lead{Definition II.2 (two heads).} On a component \([l,r]\), take \(l\le s\le a\le b\le t\le r\). For \(l\le x<y\le r\) the edge rule is the disjunction
 \[
  \begin{aligned}
  &y<a,\quad y=a\ \text{and}\ s\le x,\quad
@@ -371,7 +443,7 @@ On a component \([l,r]\), take \(l\le s\le a\le b\le t\le r\). For \(l\le x<y\le
 \]
 The head sizes are \(a-l+1,r-b+1\), the deletion counts are \(s-l,r-t\), and Wang's path parameter is \(b-a-1\), including \(-1\) when \(a=b\). The definitions allow a one-vertex head. An endpoint deletion that disconnects a nominal presentation is resolved by taking components. A separated complete piece is itself allowed, and the residual head there can have size one.
 
-\lead{Proof.} Every edge fills its entire subinterval. In a component consecutive vertices are adjacent. Call \(j\) a cut vertex in the following inclusive sense if no edge strictly straddles \(j\), allowing the endpoints. The displayed rule is equivalent to the vertices strictly before \(a\) forming a clique, those strictly after \(b\) forming a clique and all \(j\in[a,b]\) being cuts. The thresholds are the first neighbor of \(a\) from the left and the last neighbor of \(b\) to the right, with the vertex itself admitted.
+\lead{Proof of Theorem II.1.} Every edge fills its entire subinterval. In a component consecutive vertices are adjacent. Call \(j\) a cut vertex in the following inclusive sense if no edge strictly straddles \(j\), allowing the endpoints. The displayed rule is equivalent to the vertices strictly before \(a\) forming a clique, those strictly after \(b\) forming a clique and all \(j\in[a,b]\) being cuts. The thresholds are the first neighbor of \(a\) from the left and the last neighbor of \(b\) to the right, with the vertex itself admitted.
 
 If \(u\le v\), \(lv\) and \(ur\) are absent and every point in \([u,v]\) is straddled, the rule is impossible. Indeed \(a\le v\) and \(u\le b\), so the two intervals must meet. For each of the five words in order, numbering the selected positions from one, take the index pairs \((3,3),(2,4),(3,3),(3,4),(2,5)\). Their edges cover the stated intervals by strict straddling, and the two missing edges persist on extending to the component endpoints. The missing edge from the second to the fifth selected vertex distinguishes the last word from 333210. The pair \((2,5)\) obstructs 333210 as well, but that word is not minimal, since it contains 22210 on vertices \(0,1,3,4,5\).
 
@@ -382,15 +454,13 @@ If \(lr\) is present the component is complete. Otherwise let \(u\) be the last 
 \par\hangindent=1.3em\hangafter=1\noindent\makebox[1.3em][l]{\color{tide}\textbullet}If \(v<u\) and \(v(u+1)\) is present, \((l,v,u,u+1,r)\) gives the second word. If it is absent and \(v+1<u\), the six vertices \((l,v,v+1,u,u+1,r)\) give the fifth. Otherwise \(v+1=u\) and \(u\) is a cut.\par
 \par\hangindent=1.3em\hangafter=1\noindent\makebox[1.3em][l]{\color{tide}\textbullet}If \(v=u\), an absent edge \((u-1)(u+1)\) or \(u(u+2)\) gives a cut at \(u\) or \(u+1\), respectively. If both edges are present, \(l<u-1\) and \(u+2<r\). When \((u-1)(u+2)\) is present the six vertices \((l,u-1,u,u+1,u+2,r)\) give the fourth word. When it is absent the first five give the second.\par
 
-Each single cut chosen here has complete strict sides by the definitions of \(u,v\). This proves the connected assertion. All five patterns are connected, so checking components proves the general assertion. Thus the formal predicate \lead{Unions}, meaning that every component is a Wang graph, is equivalent to being a disjoint union of Wang graphs, including the degenerate presentations described above. In the formalization the nondecreasing endpoint map extends by identity past the finite order. The theorems \lead{connected} and \lead{classification} formalize the two assertions. The link with Wang's positivity theorem is mathematical.
+Each single cut chosen here has complete strict sides by the definitions of \(u,v\). This proves the connected assertion. All five patterns are connected, so checking components proves the general assertion. \subhead{Clique chains}
 
-\subhead{Clique chains}
+\lead{Definition II.3 (clique chains).} Write \(G=K_{b_1+1}\vee\cdots\vee K_{b_r+1}\) in its natural order, with every \(b_i\ge1\). Put \(n=1+\sum b_i\), \(M=|E(G)|=\sum_i\binom{b_i+1}2\). We use the LLT coloring convention in Michael Kim (2026), where an increasing pair of colors on an edge contributes \(q\). Write \(a_\lambda=[s_\lambda]f\) and \(E_j=a_{(n-j,1^j)}\), \(0\le j<n\).
 
-Write \(G=K_{b_1+1}\vee\cdots\vee K_{b_r+1}\) in its natural order, with every \(b_i\ge1\). Put \(n=1+\sum b_i\), \(M=|E(G)|=\sum_i\binom{b_i+1}2\). We use the LLT coloring convention in Michael Kim (2026), where an increasing pair of colors on an edge contributes \(q\). Write \(a_\lambda=[s_\lambda]f\) and \(E_j=a_{(n-j,1^j)}\), \(0\le j<n\).
+\lead{Theorem II.2 (three blocks).} A three-block clique chain \(K_{p+1}\vee K_{b+1}\vee K_{s+1}\), for \(p,b,s\ge1\), is ribbon-Schur positive if and only if \(b=1\). In the positive direction the middle block is \(K_2\). Victor Wang's Theorem 4.3 applies with \(m_1=p+1,\ m_2=s+1\), path parameter zero and both deletion counts zero.
 
-\lead{Three-block theorem.} A three-block clique chain \(K_{p+1}\vee K_{b+1}\vee K_{s+1}\), for \(p,b,s\ge1\), is ribbon-Schur positive if and only if \(b=1\). In the positive direction the middle block is \(K_2\). Victor Wang's Theorem 4.3 applies with \(m_1=p+1,\ m_2=s+1\), path parameter zero and both deletion counts zero.
-
-\lead{Interior-block theorem.} If \(r\ge3\) and \lead{every} interior \(b_i\ge2\), the LLT polynomial fails coefficientwise membership in the real ribbon cone. For three cliques \((p,b,s)\), \(p,s\ge1\), put \(m=1+[p\ge2]+[s\ge2]\). The following negative coefficients suffice.
+\lead{Theorem II.3 (interior blocks).} If \(r\ge3\) and \lead{every} interior \(b_i\ge2\), the LLT polynomial fails coefficientwise membership in the real ribbon cone. For three cliques \((p,b,s)\), \(p,s\ge1\), put \(m=1+[p\ge2]+[s\ge2]\). The following negative coefficients suffice.
 
 \begin{center}\small
 \begin{tabular}{@{}lrrr@{}}\toprule
@@ -405,13 +475,17 @@ In particular this covers \emph{all} odd \(b\ge3\), the case that passes the ori
 
 \subhead{1. Dual forms for every order}
 
-Let \(H_k(f)=\langle h_{n-k}p_k,f\rangle\), with Hall pairing. For \(2\le k<n\) define
+\lead{Proof of Theorems II.2 and II.3.} The next four sections construct separating forms, evaluate them on chains and identify a negative coefficient. Wang's theorem supplies the positive direction.
+
+\lead{Definition II.4 (dual forms).} Let \(H_k(f)=\langle h_{n-k}p_k,f\rangle\), with Hall pairing. For \(2\le k<n\) define
 \[
  D_k=(-1)^{k-1}(H_k-E_0)
  +\sum_{\substack{1\le j\le k-1\\ j\equiv k-1\bmod 2}} E_j
  +\sum_{\substack{1\le j\le 2k-n-1\\j\equiv k\bmod 2}} E_j . \tag{1}
 \]
-Each \(D_k\) gives a valid linear inequality on the ribbon cone and can serve as a separating functional. We show it is nonnegative on every ribbon. The evaluations of \(H_k\) in (2) and (3) hold throughout \(1\le k\le n\), taking \(h_0=1\). For a nonempty cut set \(S\) of size \(j\), least cut \(u\) and greatest cut \(v\), one has
+\lead{Lemma II.1.} Each \(D_k\) is nonnegative on the ribbon cone.
+
+\lead{Proof of Lemma II.1.} It suffices to test the ribbon generators. The evaluations of \(H_k\) in (2) and (3) hold throughout \(1\le k\le n\), taking \(h_0=1\). For a nonempty cut set \(S\) of size \(j\), least cut \(u\) and greatest cut \(v\), one has
 \[
  H_k(R_S)=(-1)^{j-1}\big([v-u<k]-[v<k]-[n-u<k]\big). \tag{2}
 \]
@@ -427,13 +501,13 @@ At \((n,k)=(6,3)\) this is exactly Michael Kim's \(\Psi\). The new use of large 
 
 \subhead{2. Evaluation from the coloring definition}
 
-Number vertices from one in the chain calculation. Write \(d_v\) for the earlier degree of \(v\) and \(d_v(S)\) for the number of its earlier neighbors in \(S\). The degree list starts with 0 and appends the sequence from 1 through \(b_i\) for each block in turn. For any induced subgraph with its inherited order use its own earlier degrees. We use the standard symmetry of unicellular LLTs of natural unit interval graphs, also valid for their induced subgraphs. Then
+\lead{Lemma II.2 (coloring sums).} Number vertices from one in the chain calculation. Write \(d_v\) for the earlier degree of \(v\) and \(d_v(S)\) for the number of its earlier neighbors in \(S\). The degree list starts with 0 and appends the sequence from 1 through \(b_i\) for each block in turn. For any induced subgraph with its inherited order use its own earlier degrees. We use the standard symmetry of unicellular LLTs of natural unit interval graphs, also valid for their induced subgraphs. Then
 \[
  \sum_{j=0}^{n-1} E_j z^j=\prod_{v\ne1}(1+zq^{d_v}),\qquad
  H_k=\sum_{|S|=k}q^{\sum_{v\in S}(d_v-d_v(S))}
                \prod_{v\in S\setminus\{\min S\}}(1-q^{d_v(S)}). \tag{3}
 \]
-To verify the first identity order the vertices by weakly increasing color, with ties in decreasing vertex order. The resulting words contribute fundamental functions with strict positions at ascents of the word. The coefficient at the final \(j\) strict positions equals \(E_j\) because the associated ribbon is a hook. Such a word decreases to vertex 1 and then increases on a chosen subset of \(j\) other vertices. Exactly the edges whose larger endpoint belongs to that subset count as ascents. For the second identity split the alphabet into a lower and an upper part, with the \(k\) vertices in \(S\) using the upper alphabet. The cross weight is the stated power. Pairing with \(h_{n-k}\) gives 1 on the lower part. On the upper part use \(p_k=\sum_{j=0}^{k-1}(-1)^j s_{(k-j,1^j)}\) and the first identity.
+\lead{Proof of Lemma II.2.} For the first identity, order the vertices by weakly increasing color, with ties in decreasing vertex order. The resulting words contribute fundamental functions with strict positions at ascents of the word. The coefficient at the final \(j\) strict positions equals \(E_j\) because the associated ribbon is a hook. Such a word decreases to vertex 1 and then increases on a chosen subset of \(j\) other vertices. Exactly the edges whose larger endpoint belongs to that subset count as ascents. For the second identity split the alphabet into a lower and an upper part, with the \(k\) vertices in \(S\) using the upper alphabet. The cross weight is the stated power. Pairing with \(h_{n-k}\) gives 1 on the lower part. On the upper part use \(p_k=\sum_{j=0}^{k-1}(-1)^j s_{(k-j,1^j)}\) and the first identity.
 
 \subhead{3. Complete classification for the original D}
 
@@ -448,7 +522,7 @@ Group the edges by their endpoint in the following way. For the edges from the i
 \]
 For \(r=1\) there are no adjacent or interior terms, and one must add \(q^{b_1}\) to the odd sum. The formula without that term requires \(r\ge2\). The odd coefficients are nonnegative since every negative odd term is covered inside its own block. The full identity (4), including the odd terms and the single-block adjustment, is already in Kangsu Kim (2026), §2.
 
-Thus for arbitrary \(r\) the test passes precisely when one can assign each even interior weight a distinct adjacent pair of that sum. Indeed each weight competes only with weights of the same value, so this is ordinary multiset containment. Equivalently failure occurs if some even \(t\) has more internal occurrences than adjacent pairs of smaller weights summing to \(t\). For \(r=3\) failure is exactly an even interior weight. For \(r=4\), write \((p,b,c,s)\). Both odd pass. Both even fail since the smaller cannot be covered. If only \(b\) is even, passing requires and suffices that \(b=c+s\). If only \(c\) is even it requires and suffices that \(c=p+b\). No chain of one or two blocks fails this test.
+Thus for arbitrary \(r\) the test passes precisely when one can assign each even interior weight a distinct adjacent pair of that sum. Indeed each weight competes only with weights of the same value, so this is ordinary multiset containment. Equivalently failure occurs if some even \(t\) has more internal occurrences than adjacent pairs of smaller weights summing to \(t\). For \(r=3\) failure is exactly an even interior weight. For \(r=4\), write \((p,b,c,s)\). Both odd pass. Both even fail since the smaller cannot be covered. If only \(b\) is even, it passes if and only if \(b=c+s\). If only \(c\) is even, it passes if and only if \(c=p+b\). No chain of one or two blocks fails this test.
 
 With no interior 1, an interior 2 always fails at \(t=2\) because every adjacent pair contains an interior weight, and hence its sum is at least three. It remains to treat the case where every interior weight is at least 3.
 
@@ -513,13 +587,11 @@ For example, all the individual tests (1) pass on \(b=(1,1,1,3,1,2,1)\) of size 
 \[
  [q^6](H_4+H_8-2E_0+E_2+E_4+E_6+E_8)=12-77+0+0+56+7+0=-2 .
 \]
-The exact minima of \(c\cdot z\) at \(j=0,\ldots,10\) are \((2,0,-1,0,-1,0,-1,0,-1,0,0)\). The finite evaluation is certified by subset recursion and independently by color classes in the verifier, with an Init-only certificate of the signed digit and the 1,024 cut-set inequalities in \lead{src/RibbonSchur/MixedChainWitness.lean}.
-
-The verifier uses integers at \(q=2^{3n+10}\) for (3), with balanced digit decoding. A connected subset starts at a vertex with contribution \(q^{d_v}\). Adding a vertex with \(h\) earlier selected neighbors in its block contributes \(q^{d_v}-q^{d_v-h}\) to the product for \(A_k\). On entering a new block only partial subsets ending at the joint can extend. Each coefficient has magnitude below \(2^{2n}\) by counting subsets and product choices, so the signed digits also suffice after the hook corrections, which change any coefficient by at most \(2^{n-1}+1\). In the specialized Lean example \(n=11\), adding a guard of \(2^{23}\) in every base-\(2^{24}\) digit through degree 14 prevents borrows. Indeed the two subset sizes together use fewer than \(2^{11}\) subsets and at most \(2^7\) terms each, and the hooks contribute at most \(2^{10}+2\). The digit at degree 6 falls short of its guard by exactly 2.
+The exact minima of \(c\cdot z\) at \(j=0,\ldots,10\) are \((2,0,-1,0,-1,0,-1,0,-1,0,0)\). Thus two forms together detect a failure that all the individual tests miss. Appendix A.3 gives two independent evaluations.
 
 \subhead{6. Disjoint unions and a derivation}
 
-Define \(U(f)\) by setting every \(h_i=1\) for \(i\ge1\), and \(D(f)\) by taking the formal partial derivative with respect to \(h_1\) before that substitution. Thus \(U\) evaluates at the single letter 1 and \(D(h_\alpha)\) counts parts equal to one. For \(n\ge4\) we have \(D=D_2\), since on \(h_\alpha\) the difference \(H_1-H_2\) counts those parts. In smaller degrees we retain the derivative definition. For \(n\ge4\) the nonnegativity of \(D\) is Michael Kim (2026), Proposition 2.1. The cases \(n=4,5\) are already in BTvW §6.1. Here is another proof. On a ribbon, marking a part of size one forces all its incident cuts to remain. Any optional cut cancels in inclusion-exclusion, leaving only positive contributions. Therefore \(D\ge0\) on the ribbon cone. The product rule gives
+\lead{Definition II.5 (derivation).} Define \(U(f)\) by setting every \(h_i=1\) for \(i\ge1\), and \(D(f)\) by taking the formal partial derivative with respect to \(h_1\) before that substitution. Thus \(U\) evaluates at the single letter 1 and \(D(h_\alpha)\) counts parts equal to one. For \(n\ge4\) we have \(D=D_2\), since on \(h_\alpha\) the difference \(H_1-H_2\) counts those parts. In smaller degrees we retain the derivative definition. For \(n\ge4\) the nonnegativity of \(D\) is Michael Kim (2026), Proposition 2.1. The cases \(n=4,5\) are already in BTvW §6.1. Here is another proof. On a ribbon, marking a part of size one forces all its incident cuts to remain. Any optional cut cancels in inclusion-exclusion, leaving only positive contributions. Therefore \(D\ge0\) on the ribbon cone. The product rule gives
 \[
  D(fg)=U(f)D(g)+D(f)U(g),\qquad D(h_1^u f)=D(f)+uU(f).
 \]
@@ -541,35 +613,26 @@ Let \(X,Y\) be the area words \(12110,22210\), respectively, and
 \]
 Here \(P_1\) is an isolated vertex. Multiplicities are nonnegative integers. These are all possibilities for components of at most three vertices.
 
-\lead{Theorem A.} The following statements hold.
+\lead{Theorem II.4 (small components).} The following statements hold.
 
 \par\hangindent=1.5em\hangafter=1\makebox[1.5em][l]{\lead{1.}}\(X\sqcup H\) passes exactly when \(w+z\ge1\) and \(u+v+w+z\ge2\).\par
 \par\hangindent=1.5em\hangafter=1\makebox[1.5em][l]{\lead{2.}}\(yY\sqcup H\) passes exactly when \(z\ge y\).\par
 \par\hangindent=1.5em\hangafter=1\makebox[1.5em][l]{\lead{3.}}If \(u+v\ge x\), then \(xX\sqcup H\) passes exactly when \(w+z\ge x\).\par
 \par\hangindent=1.5em\hangafter=1\makebox[1.5em][l]{\lead{4.}}A sufficient condition for \(xX\sqcup yY\sqcup H\) to pass is \(z\ge y,\ w+z-y\ge x,\ u+v+w+z-y\ge2x\).\par
 
-\lead{Proof.} Direct substitution gives \([q^2]D(L_X)=[q^3]D(L_Y)=-1\). The contributions of \(H\) to these coefficients are \(w+z\) and \(z\). This proves the necessary lower bounds. For the two exceptional single additions \(X\sqcup P_3\) and \(X\sqcup K_3\), the respective functionals in the certificate data have minimum zero on the 128 ribbons and value \(-1\) at the coefficient of \(q^2\).
+\lead{Proof of Theorem II.4.} Direct substitution gives \([q^2]D(L_X)=[q^3]D(L_Y)=-1\). The contributions of \(H\) to these coefficients are \(w+z\) and \(z\). This proves the necessary lower bounds. For the two exceptional single additions \(X\sqcup P_3\) and \(X\sqcup K_3\), the respective functionals in the certificate data have minimum zero on the 128 ribbons and value \(-1\) at the coefficient of \(q^2\).
 
-The finite identities needed for sufficiency are nonnegative integral ribbon expansions in \lead{data/EXPANSIONS.md}, each an identity of integers checked by \lead{verify.py} against \lead{data/explicit.json}. In item 1 at least one component must have three vertices, and more than one may do so. Each row lists the area words in the accompanying data, where exchanging disjoint components has no effect.
+For sufficiency we need just two kinds of positive expansions. A copy of \(Y\) together with a triangle passes. A copy of \(X\) together with any three-vertex component and one further component of size at most three also passes. Appendix A.3 gives the exact identities used here.
 
-\begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.335\linewidth}>{\raggedright\arraybackslash}p{0.625\linewidth}@{}}\toprule
-\textbf{\color{tide}Group of components} & \textbf{\color{tide}Words certifying every coefficient}\\ \midrule
-\(X,K_3\) and one more & 121102100, 1211021010, 12110210110, 12110210210\\
-\(X,P_3\) and one more & 121101100, 1211011010, 12110110110, 12110210110\\
-\(Y,K_3\) & 22210210\\
-\bottomrule\end{tabular}
-\end{center}
-
-First give one triangle to each copy of \(Y\). Give each \(X\) a remaining three-vertex component and one other unused component. The three bounds in item 4 allow precisely this allocation. The product rule for ribbons proves sufficiency in all four statements, since the unused components pass by Wang's theorem. The finite identities are verified by the coefficient algorithm below.
+First give one triangle to each copy of \(Y\). Give each \(X\) a remaining three-vertex component and one other unused component. The three bounds in item 4 allow precisely this allocation. The product rule for ribbons proves sufficiency in all four statements, since the unused components pass by Wang's theorem.
 
 The minimum number of added vertices for \(X\) is four, attained by a singleton with either three-vertex graph. If only singletons and copies of a single \(K_r\) are allowed, \(r=3\) is necessary, and the first criterion then applies. The union of two failing graphs can also pass. Take \(X\sqcup K_3\) and \(Y\sqcup P_3\sqcup P_1\), then regroup the components as \((X\sqcup P_3\sqcup P_1)\sqcup(Y\sqcup K_3)\).
 
 \minor{6.2 Persistent deficits}
 
-\lead{Theorem B.} For every \(t\ge1\), let \(G_t\) be the chain with weights \(1,2,6,10,\ldots,4t-2,1\), where the middle list is \((4j-2)_{j=1}^t\). This connected graph has \(2t^2+3\) vertices. If an added disjoint union of cliques makes it pass, then each size \(4j-1\), \(1\le j\le t\), must occur.
+\lead{Theorem II.5 (persistent deficits).} For every \(t\ge1\), let \(G_t\) be the chain with weights \(1,2,6,10,\ldots,4t-2,1\), where the middle list is \((4j-2)_{j=1}^t\). This connected graph has \(2t^2+3\) vertices. If an added disjoint union of cliques makes it pass, then each size \(4j-1\), \(1\le j\le t\), must occur.
 
-Indeed (4) applies because the chain has at least two blocks. Sums of consecutive interior weights are divisible by four, and those involving the ends are odd. For \(r\ge2\) blocks with \(b_i\ge1\) and every even \(s>0\), (4) gives the number of adjacent sums equal to \(s\) minus the number of interior weights equal to \(s\). Each coefficient at \(q^{4j-2}\) is therefore \(-1\). Only a clique of size \(4j-1\) can supply it. In particular no choice of \(t-1\) nontrivial sizes, with arbitrary multiplicities and isolated vertices, suffices. For the smaller example with weights \((1,2,4,1)\), the two deficits at 2 and 4 also exclude every single choice of size. This argument leaves open what unrestricted sizes can do for a fixed graph.
+\lead{Proof of Theorem II.5.} Indeed (4) applies because the chain has at least two blocks. Sums of consecutive interior weights are divisible by four, and those involving the ends are odd. For \(r\ge2\) blocks with \(b_i\ge1\) and every even \(s>0\), (4) gives the number of adjacent sums equal to \(s\) minus the number of interior weights equal to \(s\). Each coefficient at \(q^{4j-2}\) is therefore \(-1\). Only a clique of size \(4j-1\) can supply it. In particular no choice of \(t-1\) nontrivial sizes, with arbitrary multiplicities and isolated vertices, suffices. For the smaller example with weights \((1,2,4,1)\), the two deficits at 2 and 4 also exclude every single choice of size. This argument leaves open what unrestricted sizes can do for a fixed graph.
 
 For \(P_a\vee K_m\vee P_b\), where \(P_i\) is the path on \(i\) vertices and \(a,b\ge2\), odd \(m\ge5\) gives coefficient \(-1\) at \(q^{m-1}\) in (4). The only possible neighboring sums are 2 and \(m\). The case of three cliques with an odd middle size is K. Kim (2026), Theorem 2. Here we apply the same block formula to path tails. At \(m=3\) that test may be inconclusive.
 
@@ -598,9 +661,9 @@ Although this is signed, it restricts nonnegative expansions of \([q^k]L\) to \(
  A_n=\sum_{\alpha\models n}q^{\ell(\alpha)-1}(1-q)^{n-\ell(\alpha)}h_\alpha . \tag{9}
 \]
 
-\lead{Theorem C.} For every \(k\ge2\), the coefficient of \(q^k\) for \(P_2\vee K_3\vee P_{2k-2}\) lies outside the ribbon cone. For equal tails \(a=b\ge2\), the coefficient of \(q^2\) always lies outside it.
+\lead{Theorem II.6 (path tails).} For every \(k\ge2\), the coefficient of \(q^k\) for \(P_2\vee K_3\vee P_{2k-2}\) lies outside the ribbon cone. For equal tails \(a=b\ge2\), the coefficient of \(q^2\) always lies outside it.
 
-\lead{Proof.} In the first case \(n=2k+1\). Set \(\lambda=(3,2^{k-1})\). On the two allowed lengths \(k,k+1\) we have
+\lead{Proof of Theorem II.6.} In the first case \(n=2k+1\). Set \(\lambda=(3,2^{k-1})\). On the two allowed lengths \(k,k+1\) we have
 \[
  [h_\lambda]R_S\le [s_{(k+2,k-1)}]R_S . \tag{10}
 \]
@@ -616,13 +679,15 @@ For equal tails, \(n=2a+1\). Equations (7) and (9) give \([h_{(a+1,a)}]L=2q^2(1-
 
 \minor{7.1 Overlapping cliques}
 
-Return to vertex indices starting at zero. Let \(B_m\) have area word \((2,2,m-1,m-2,\ldots,1,0)\), for \(m\ge3\). It passes exactly for \(m=5\). The data certify failure, failure and success at \(m=3,4,5\). Substituting \(e=(2,3,m+1,\ldots,m+1)\) in the edge expression gives
+\lead{Proposition II.1 (overlapping cliques).} Return to vertex indices starting at zero. Let \(B_m\) have area word \((2,2,m-1,m-2,\ldots,1,0)\), for \(m\ge3\). It passes exactly for \(m=5\).
+
+\lead{Proof of Proposition II.1.} The certificates in Appendix A.3 give failure at three and four and success at five. Substituting \(e=(2,3,m+1,\ldots,m+1)\) in the edge expression gives
 \[
  D(L_{B_m})=C_m+2q^2-q^3+q^4-q^{m-1}-q^m+2q^{m+1}.
 \]
 Indeed the clique's initial degrees 0 and 1 become 2 and 2, and the two outside vertices add the edges \(01,02,12,13\). For even \(m\ge6\) the coefficient at \(q^m\) is \(-1\).
 
-For odd \(m\ge7\), set \(V=m-1=2d-2\), \(d\ge4\), \(n=m+2\), \(T(V,j)=jV-\binom j2\), \(t=T(V,d-1)+1\), and \(\bar q=q^{-1}\). Since \(n\ge2d\), the last correction in (1) vanishes and we may write \(P_d=D_d\). The earlier degrees are \(0,1,2,2,2,3,\ldots,V\). All relevant hooks have top degree below \(t\). By (3) the remaining expression is
+For odd \(m\ge7\), set \(V=m-1=2d-2\), \(d\ge4\), \(n=m+2\), \(T(V,j)=jV-\binom j2\), \(t=T(V,d-1)+1\), and \(\bar q=q^{-1}\). Since \(n\ge2d\), the last correction in (1) vanishes. The earlier degrees are \(0,1,2,2,2,3,\ldots,V\). All relevant hooks have top degree below \(t\). By (3) the remaining expression is
 \[
  \sum_{|S|=d} q^{\sum_{i\in S}d_i}
  \prod_{i\in S\setminus\{\min S\}}(1-{\bar q}^{d_i(S)}).
@@ -635,9 +700,59 @@ Choosing entirely in \(Q\) gives, by the Gaussian binomial formula for selecting
 \]
 The coefficient of \({\bar q}^{V-d}={\bar q}^{d-2}\) is \(-1\), proving the asserted failure. Reversing both the graph order and the color alphabet gives the same conclusions by symmetry.
 
-\subhead{8. Exact verification of the finite identities}
+\major{Appendix. Formal proofs and finite certificates}
 
-Each area word in \lead{data/explicit.json} has either one expansion for each exponent, or a failing exponent and a Schur coordinate functional. Partitions use decreasing lexicographic order. A mask has bit \(i-1\) for the cut at \(i\). The positive format records a denominator followed by mask and numerator pairs. Every denominator is one. The list certifies 31 passing graphs with 336 expansions and 40 failing graphs. It includes every \(P_a\vee K_m\vee P_b\) with \(2\le a\le b,\ m\ge3,\ a+b+m-2\le10\). Of these 34 graphs exactly the triples
+\subhead{A.1 What the kernel checks}
+
+The general development uses Lean 4.37.1 and its initial library. The 45 modules of \texttt{RibbonSchur} contain 868 named theorems. In partition coordinates over any ordered field, \texttt{conjecture61} proves the facet correspondence, irredundancy by class and convex rigidity, together with the ribbon representation statement. We define the complete coordinates to be dual to the monomial coordinates (\texttt{complete := mono}). Consequently \texttt{dual\_basis} holds by definition. The theorem \texttt{pair\_perfect} proves nondegeneracy. The identification of this coordinate space with the classical symmetric functions \(\Lambda_n\), including the tableau interpretation of the fundamental coefficients, is a mathematical identification outside the kernel.
+
+The 14 modules of \texttt{RibbonSharp} add 200 named theorems. The upper proof follows the same divisor descent as Part I, §6.1. The theorem \texttt{sharp\_convex} gives the short convex test over every ordered field. The lower construction is checked by \texttt{unit\_count} and \texttt{unit\_difference}. Theorems \texttt{separation\_depth} and \texttt{exposure\_depth} apply from degrees five and three respectively. The formal function uses three in degrees three and four. In our notation this is the exposure depth. The results \texttt{separation\_three} and \texttt{separation\_four} give separation at two. Degrees one and two also have direct rational checks. The prime-count reformulation is proved in the text.
+
+The verifier rebuilds both trees twice, checks all 59 object digests against the reference list, prints the axioms of all 1,068 named theorems and checks the dependency closure. The exported proofs are replayed with \texttt{leanchecker} and \texttt{nanoda} with no permitted axioms. The separate collection from version 1.0.0 retains nine modules with 992 named theorems. These include 19 for forbidden patterns, 12 for residual and deficit arithmetic, 8 for hook and coefficient inequalities, 2 for a mixed chain, 16 for cuts and transport, and 935 separator rows. The graph positivity arguments combining these facts with Wang's theorem and the finite data are given in Part II.
+
+As independent arithmetic checks the four prescriptions agree for \(5\le n\le3000\). The sum of \(B(n)\) from five through 400 is 1,695. In degrees at most 200 there are 880 admissible chains, with signed differences summing to \(-162\). The rational hull check covers degrees one through eight. None of these finite ranges enters the general proof.
+
+\subhead{A.2 Interface to the integer certificates}
+
+\lead{Cut rigidity.} The cut rigidity module uses slightly stronger direct tests for Part I, §1. For a positive pair \(u,v\) of the target, write \(x,y,z,w\) for the \lead{bit pairs} of a sample at \(u,v,u+v,v-u\). Write \(c_x\) for the size of a pair, \(T=T(u,v,-u-v)\), \(T'=T(u,-v,v-u)\). At a triangle containing 0 extend \(T(a,-a,0)=C_a\), by idempotence, so the \(u=v\) case needs no new statistic. For each possible nonpositive state of the \lead{target} at \(u+v\), the corresponding inequality on the sample is
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.68\linewidth}@{}}\toprule
+\textbf{\color{tide}State} & \textbf{\color{tide}Inequality}\\ \midrule
+negative singleton & \(c_x+c_y+c_z\le 3T+3\)\\
+empty & \(5(c_x+c_y)+T'\le15T+11+c_w\)\\
+double & \(20(c_x+c_y)+T'+30c_z\le15T+71+c_w\)\\
+\bottomrule\end{tabular}
+\end{center}
+
+All are tight at the target, and equality forces \(c_x=1\). This is a table on \(4^4\) local states. For the first line use the zero-triangle observation and \(c_x+c_y+c_z\le6\) (when \(T=1\) the sum cannot be 6). For the second, if \(B(u,v)\ne0\) use \(T\ge1\), \(T'\le6\) and \(c_x+c_y\le4\). The only possible limiting value 26 on both sides would require both pairs double, which gives \(T\ge2\). If \(B=0\) use the two-pair analysis in Part I, §1 when the sum is 2, and the trivial bound \(T'\le 6\) when the sum is smaller (a size sum at most one excludes \(T'=6\)). For the third, replacing the sample's \(z\) by a double increases \(T\) by at most \(2(2-c_z)\). Apply the second inequality with the third pair empty, and use \(T\) at a double equals \(B(u,v)+c_x+c_y\). These tests can replace the first part of the separating algorithm. The module \texttt{CutRigidity} proves the table and the cyclic propagation for a list of samples satisfying the indicated balance identities. A positive rational combination can be converted to such a list by repeating terms. The real case uses the direct support argument in Part I, §1.
+
+\lead{Finite Farkas matrices.} In each TSV the first field has bit \(i-1\) set for a cut at \(i\), the second is the minimum integral \(\ell^1\) cost \emph{within the fiber of the same sorted original parts}, and the third is a hook correction \(H\). The remaining fields \(d_\lambda\) follow the column headers. For a representative \(a\) and any word \(b\) the exact certificate value is
+\[
+ (-1)^{|S_a|+|S_b|}\sum_\lambda d_\lambda v_b(\lambda)+H[|S_a|\ne|S_b|].
+\]
+This is a pairing as in Part I, §5. Within a fiber, increasing \(\ell^1\) search adds signed unit coordinates on the difference vectors \(v_b-v_a\). Replacing a dominated column by a dominating one cannot lower any competitor's score. A penalty on the top coordinate then separates the other fibers at that length. Finally the constant and the hook correction enforce zero on the chosen class and strict positivity elsewhere. The minimum claim concerns only the first stage. The verifier drops coordinates constant on the fiber, checks the cost of the remaining coefficients, and exhausts all lower costs, which are at most two.
+
+For each degree the generator packs the coarsening columns by parity into base \(2^{18}\) integers. The magnitude bound \(H+2^{n-1}\max|d_\lambda|<2^{17}\) is checked for every row. Thus if any signed value were negative, its first negative digit from below would give a residue at least half-base. A negative packed total truncated to zero by natural subtraction would fail the tests at every other index. The Lean checker requires exactly the target digit zero, every other digit strictly between zero and half-base, and no remaining digits. The creation of the input columns from actual cut sets and the transfer from the packed arithmetic to the symmetric-function statement are external to Lean. The verifier generates the columns by a Boolean zeta transform, compares the formal inputs and row formulas, and checks every signed pairing directly on all compositions.
+
+In \texttt{valid} with parameters \(N,i,a\), the zero digit is \(N-1-i\), with the least significant digit numbered zero. The representative is the least numerical mask in each class. In the following table the third column counts the arithmetic tests in the formal rows. The last column includes repeated coarsening vectors.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+\textbf{\color{tide}Degree and classes} & \textbf{\color{tide}Compositions} & \textbf{\color{tide}Representative pairs} & \textbf{\color{tide}All pairings}\\ \midrule
+9 with 135 classes & 256 & 18,225 & 34,560\\
+10 with 272 classes & 512 & 73,984 & 139,264\\
+11 with 528 classes & 1,024 & 278,784 & 540,672\\
+Total of 935 classes & 1,792 & 370,993 & 714,496\\
+\bottomrule\end{tabular}
+\end{center}
+
+\subhead{A.3 Graph certificates}
+
+The formal predicate \texttt{Unions}, meaning that every component is a Wang graph, is equivalent to being a disjoint union of Wang graphs, including the degenerate presentations described above. In the formalization the nondecreasing endpoint map extends by identity past the finite order. The theorems \texttt{connected} and \texttt{classification} formalize the two assertions. The link with Wang's positivity theorem is mathematical.
+
+
+Each area word in \texttt{data/explicit.json} has either one expansion for each exponent, or a failing exponent and a Schur coordinate functional. Partitions use decreasing lexicographic order. A mask has bit \(i-1\) for the cut at \(i\). The positive format records a denominator followed by mask and numerator pairs. Every denominator is one. The list certifies 31 passing graphs with 336 expansions and 40 failing graphs. It includes every \(P_a\vee K_m\vee P_b\) with \(2\le a\le b,\ m\ge3,\ a+b+m-2\le10\). Of these 34 graphs exactly the triples
 \[
  (a,m,b)=(2,3,5),(3,3,5),(2,3,7),(3,3,6),(2,4,6)
 \]
@@ -645,25 +760,46 @@ pass. A path here can have multiple edge blocks. This list is distinct from the 
 
 For each partition \(\mu\) fix the color multiplicities in that order. To compute the monomial coefficient, choose the subset \(S\) receiving the last color, \(|S|=\mu_{\ell(\mu)}\), and recurse on the remaining induced graph. The shift is the number of increasing edges from its complement to \(S\). With one color the answer is one. Base \(2^{32}\) stores these polynomials without carries since each coefficient is bounded by \(11!\). The Kostka matrix is computed independently by removing the horizontal strip of the largest letter, then inverted by triangular subtraction. For ribbons we expand complete products with the same matrix and apply Boolean inclusion-exclusion. For a positive certificate we compare every Schur coordinate. For a negative certificate we evaluate every ribbon and require a strictly negative value on the specified coefficient.
 
-For chain diagnostics, subset recursion evaluates (3) with a balanced integer radix. The verifier also compares (2) with ribbon inclusion-exclusion in degrees 3 through 12, tests (4) for 32,764 chains in degrees 4 through 16 and checks the stated obstructions on the 2,462 chains in that range having at least three blocks and all interior weights at least two. For the mixed example it additionally computes the Schur vector by colors and converts back to the complete basis. These checks illustrate the arbitrary-degree proofs.
+\lead{Small components (Theorem II.4).} The finite identities needed for sufficiency are nonnegative integral ribbon expansions in \texttt{data/EXPANSIONS.md}, each an identity of integers checked by \texttt{verify.py} against \texttt{data/explicit.json}. In item 1 of Theorem II.4 at least one component must have three vertices, and more than one may do so. Each row lists the area words in the accompanying data, where exchanging disjoint components has no effect.
 
-The formal arithmetic for Theorem C bounds the contribution of words with one part three and the rest twos, counts independent choices of positions, and rules out nonnegative integral sums with an arbitrary positive common denominator given the two coefficient identities. The real-cone argument is (10) and linearity. Similarly, addition of deficits is formalized after the edge and clique formulas have been derived.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.335\linewidth}>{\raggedright\arraybackslash}p{0.625\linewidth}@{}}\toprule
+\textbf{\color{tide}Group of components} & \textbf{\color{tide}Words certifying every coefficient}\\ \midrule
+\(X,K_3\) and one more & 121102100, 1211021010, 12110210110, 12110210210\\
+\(X,P_3\) and one more & 121101100, 1211011010, 12110110110, 12110210110\\
+\(Y,K_3\) & 22210210\\
+\bottomrule\end{tabular}
+\end{center}
 
-\lead{Open questions.} Does \(P_2\vee K_3\vee P_b\) pass for every odd \(b\ge9\)? Can the hook and power-sum tests be extended to decide membership on all clique chains with interior edge blocks? The joint test in (6) shows that treating the individual orders separately loses information.
+\clearpage
+\lead{Mixed chain (Part II, §5).} The combined test at degree eleven gives \(-2\). The verifier evaluates it by subset recursion and independently by color classes. The signed digit and the 1,024 cut-set inequalities are certified in \texttt{src/RibbonSchur/MixedChainWitness.lean}.
 
+The verifier uses integers at \(q=2^{3n+10}\) for equation (3) of Part II, with balanced digit decoding. A connected subset starts at a vertex with contribution \(q^{d_v}\). Adding a vertex with \(h\) earlier selected neighbors in its block contributes \(q^{d_v}-q^{d_v-h}\) to the product for \(A_k\). On entering a new block only partial subsets ending at the joint can extend. Each coefficient has magnitude below \(2^{2n}\) by counting subsets and product choices, so the signed digits also suffice after the hook corrections, which change any coefficient by at most \(2^{n-1}+1\). In the worked example \(n=11\), adding a guard of \(2^{23}\) in every base-\(2^{24}\) digit through degree 14 prevents borrows. Indeed the two subset sizes together use fewer than \(2^{11}\) subsets and at most \(2^7\) terms each, and the hooks contribute at most \(2^{10}+2\). The digit at degree 6 falls short of its guard by exactly 2.
+
+For chain diagnostics, subset recursion evaluates equation (3) of Part II with a balanced integer radix. The verifier also compares equation (2) of Part II with ribbon inclusion-exclusion in degrees 3 through 12, tests equation (4) of Part II for 32,764 chains in degrees 4 through 16 and checks the stated obstructions on the 2,462 chains in that range having at least three blocks and all interior weights at least two. For the mixed example it additionally computes the Schur vector by colors and converts back to the complete basis. These checks illustrate the arbitrary-degree proofs.
+
+The formal arithmetic for Theorem II.6 bounds the contribution of words with one part three and the rest twos, counts independent choices of positions, and rules out nonnegative integral sums with an arbitrary positive common denominator given the two coefficient identities. The real-cone argument follows from linearity and equation (10) of Part II. Similarly, addition of deficits is formalized after the edge and clique formulas have been derived.
+
+\lead{Open questions.} Does \(P_2\vee K_3\vee P_b\) pass for every odd \(b\ge9\)? Can the hook and power-sum tests be extended to decide membership on all clique chains with interior edge blocks? The joint test in equation (6) of Part II shows that treating the individual orders separately loses information.
+
+\subhead{Acknowledgments}
+
+I thank Johnny Shields for explaining how the ratio restrictions apply directly to exposure, for drawing my attention to the midpoint in degrees three and four, and for permission to describe the communication of 29 December 2026. That observation prompted the distinction between the two depths throughout this paper.
+
+\clearpage
 \major{References}
 
 {\small\hangindent=1.35em\hangafter=1 L. J. Billera, H. Thomas and S. van Willigenburg. Decomposable compositions, symmetric quasisymmetric functions and equality of ribbon Schur functions. Advances in Mathematics 204 (2006), 204–240. \href{https://doi.org/10.1016/j.aim.2005.05.014}{DOI \mbox{10.1016/j.aim.2005.05.014}}. Numbering follows \href{https://arxiv.org/pdf/math/0405434v3}{arXiv math/0405434v3}.\par}
 {\small\hangindent=1.35em\hangafter=1 P. R. W. McNamara. Necessary conditions for Schur-positivity. Journal of Algebraic Combinatorics 28 (2008), 495–507. \href{https://doi.org/10.1007/s10801-007-0114-z}{DOI \mbox{10.1007/s10801-007-0114-z}}.\par}
 {\small\hangindent=1.35em\hangafter=1 Y.-H. Kiem and D. Lee. Geometry of the twin manifolds of regular semisimple Hessenberg varieties and unicellular LLT polynomials. Algebraic Combinatorics 7 (2024), 861–885. \href{https://doi.org/10.5802/alco.349}{DOI \mbox{10.5802/alco.349}}.\par}
-{\small\hangindent=1.35em\hangafter=1 [S] J. Shields. Short coarsenings determine ribbon Schur equivalence. Zenodo (2026). \href{https://doi.org/10.5281/zenodo.23644543}{DOI \mbox{10.5281/zenodo.23644543}}.\par}
+{\small\hangindent=1.35em\hangafter=1 [S] J. Shields. Short coarsenings determine ribbon Schur equivalence. Version 1, 25 October 2026. Zenodo. \href{https://doi.org/10.5281/zenodo.23644544}{DOI \mbox{10.5281/zenodo.23644544}}.\par}
 {\small\hangindent=1.35em\hangafter=1 J. Shields. Alternative approaches to ribbon Schur equivalence, Zenodo (2026). \href{https://doi.org/10.5281/zenodo.24838091}{A common-factor proof of ribbon Schur equivalence}, \href{https://doi.org/10.5281/zenodo.25154740}{A Fourier proof of ribbon Schur equivalence}, \href{https://doi.org/10.5281/zenodo.25154711}{A proof of ribbon Schur equivalence by mixed derivatives} and \href{https://doi.org/10.5281/zenodo.25337258}{Ribbon Schur equivalence by operator descent}.\par}
 {\small\hangindent=1.35em\hangafter=1 S. C. C. Sun and Y. Zhao. Schur-maximal connected skew shapes and two-sided descent classes (2026). \href{https://arxiv.org/abs/2612.35064}{arXiv 2612.35064}.\par}
 {\small\hangindent=1.35em\hangafter=1 V. Wang. Expanding the unicellular LLT polynomials of two-headed melting lollipops into ribbon Schurs (2025). \href{https://arxiv.org/abs/2504.08187}{arXiv 2504.08187}, Definitions 3.1 and 4.1, Theorem 4.3.\par}
 {\small\hangindent=1.35em\hangafter=1 M. Kim. Obstructions to Ribbon-Schur Positivity for Clique-Chain LLT Polynomials (2026). \href{https://arxiv.org/abs/2612.40046v1}{arXiv 2612.40046v1}, Proposition 2.1, Theorems 3.2 and 5.2, and Sections 4.1 and 4.2.\par}
 {\small\hangindent=1.35em\hangafter=1 K. Kim. Ribbon Schur positivity of unicellular LLT polynomials through degree eight. Version 1.0.0 (2026). \href{https://doi.org/10.5281/zenodo.25680273}{Zenodo \mbox{10.5281/zenodo.25680273}}, \href{https://doi.org/10.5281/zenodo.25680272}{concept DOI \mbox{10.5281/zenodo.25680272}}. \href{https://github.com/karma012382/llt-ribbon-schur-cone-v1/blob/v1.0.0/MANUSCRIPT.md}{Source and manuscript}.\par}
 
-\subhead{AI declaration}
+\subhead{AI-Assistance Disclosure}
 
 Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. I directed the research, set the verification standards, reviewed all results, and take full responsibility for the content.
 \end{document}

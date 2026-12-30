@@ -7,13 +7,13 @@ ORCID [0009-0003-3133-8151](https://orcid.org/0009-0003-3133-8151) · KARMA082@p
 
 [Paper](MANUSCRIPT.pdf) · [Readable text](MANUSCRIPT.md) · [LaTeX](MANUSCRIPT.tex) · [Verifier](verify.py)
 
-Version 1.1.0 revises [v1.0.0](https://doi.org/10.5281/zenodo.25690560). [Concept DOI](https://doi.org/10.5281/zenodo.25690559) · [Release notes](RELEASE_NOTES_EXTERNAL.md)
+Version 1.1.1 revises [v1.0.0](https://doi.org/10.5281/zenodo.25690560). [Concept DOI](https://doi.org/10.5281/zenodo.25690559) · [Release notes](RELEASE_NOTES.md)
 
 ## Part I. Extreme rays
 
 In the class formulation there is one inequality per equivalence class. Hook coefficients force all nonzero summands to have equal length, so the signs in the complete homogeneous expansion agree. This is why the unsigned vectors in Proposition 6.6 suffice. The paper places the three original clauses next to the theorem. The classes identify equal ribbon functions, including factor reversals. Complementing cuts is a separate involution.
 
-Johnny Shields introduced B(n) and its two ratio restrictions in [version 1 of Short coarsenings determine ribbon Schur equivalence](https://doi.org/10.5281/zenodo.23644544) on 25 October 2026. Shields proved the pairwise upper bound. With permission, we include the direct exposure argument and the midpoint exception described by Shields on 29 December 2026. Shields also reported an independent proof of exact pairwise depth.
+Johnny Shields introduced B(n) and its two ratio restrictions in [version 1 of Short coarsenings determine ribbon Schur equivalence](https://doi.org/10.5281/zenodo.23644544) on 25 October 2026. Shields proved the pairwise upper bound. With permission, we include the direct exposure argument and the midpoint exception described by Shields on 29 December 2026. Shields also reported a separate proof of exact pairwise depth.
 
 Theorem A gives both depths as B(n) for n ≥ 5. Theorem B gives unrestricted exposure depth max{B(n), min(n,3)} in every positive degree. Theorem C constructs the distinguishing pair for each chain. For examples in degrees 4, 12 and 180, see [Part I, §6](MANUSCRIPT.md).
 
@@ -33,7 +33,7 @@ The nine separate modules in src retain all 992 named theorems of version 1.0.0.
 
 The 961 include 935 separator rows, 11 cut lemmas, 5 transport lemmas, 8 hook and coefficient lemmas and 2 mixed-chain theorems. Part I contains the first 951, and the other 10 accompany the graph results. Each row of [degree 9](data/separators9.tsv), [degree 10](data/separators10.tsv) and [degree 11](data/separators11.tsv) separates one class. The verifier checks the 135, 272 and 528 representatives against every composition, a total of 714,496 pairings, and reconstructs every packed column and formula in the Lean sources.
 
-The [graph data](data/explicit.json) cover 71 examples with 336 integer expansions for 31 graphs and separating forms for 40. The [transcript](data/EXPANSIONS.md) is checked byte for byte against all entries. The verifier also tests the five-pattern equivalence on 2,055 ordered graphs, the block criterion on 32,764 chains, and a joint inequality on an eleven-vertex example where the individual tests pass.
+The [graph data](data/explicit.json) cover 71 examples with 336 integer expansions for 31 graphs and separating forms for 40. The [transcript](data/EXPANSIONS.md) is checked against all entries. The verifier also tests the five-pattern equivalence on 2,055 ordered graphs, the block criterion on 32,764 chains, and a joint inequality on an eleven-vertex example where the individual tests pass.
 
 ## Reproduction
 
@@ -51,7 +51,7 @@ The main command runs depth.py, the graph and separator checks, check_lean.py an
 
 For an optional module-by-module check of all 68 modules, keep separate builds of the general and certificate trees. In each build, set LEAN_PATH to its own object directory and LEAN_NUM_THREADS to 1. Run `leanchecker Module.Name` once per module in that tree (59 and nine respectively). This is a separate manual check. Up to five general modules or three certificate modules can run concurrently, with one Lean thread per process. Allow several minutes for the full run.
 
-The negative run makes independent changes to test inputs, including an incorrect unit sign and one false assertion in each of the nine certificate modules. Success means that each change was rejected, the final line contains **All injected defects rejected** and the process returns **1**. An unexpected verification error returns **2**. Add **--integer-only** to either command to omit the Lean stage. The integrity check ignores the Git directory only. Keep generated files out of the checkout.
+The negative run makes separate changes to test inputs, including an incorrect unit sign and one false assertion in each of the nine certificate modules. Success means that each change was rejected, the final line contains **All injected defects rejected** and the process returns **1**. An unexpected verification error returns **2**. Add **--integer-only** to either command to omit the Lean stage. The integrity check ignores the Git directory only. Keep generated files out of the checkout.
 
 To rebuild the paper, copy MANUSCRIPT.tex to a separate directory and run pdflatex three times with SOURCE_DATE_EPOCH=1798502400 and FORCE_SOURCE_DATE=1 there with a fixed installation of the Latin Modern, AMS, geometry, xcolor, booktabs, microtype and hyperref packages. The source suppresses timestamps and trailer identifiers.
 

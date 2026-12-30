@@ -4,7 +4,7 @@ Kangsu Kim (KΛRMA Research)
 
 ORCID [0009-0003-3133-8151](https://orcid.org/0009-0003-3133-8151) · KARMA082@proton.me
 
-Version 1.1.0, December 2026
+Version 1.1.1, December 2026
 
 ## Abstract
 
@@ -16,7 +16,7 @@ Take the ribbon with row lengths $1,3$. Erasing its only boundary gives a single
 
 For a ribbon of size $n$, there are two reasons to expect a short answer. A coarsening into two parts detects a cut together with its reflection. A third part relates the orientations of different reflected pairs. When this leaves a choice, the places where the choice persists form a periodic pattern. Successive periods divide one another. Our main result identifies the longest possible descent and builds a pair of ribbons that forces every step.
 
-Johnny Shields [S] introduced the arithmetic function $B(n)$ and the two ratio restrictions in October 2026 and proved that $B(n)$ parts suffice to distinguish any two classes. Shields also determined exactly the largest pairwise depth among all degrees up to $N$ [S, Theorem 1.3]; Theorem A gives the value in each single degree. The direct argument lowering the exposure cutoff to $B(n)$ for $n\ge5$ and the observation about the unrestricted unsigned hull in degrees three and four were communicated to us by Johnny Shields (personal communication, 29 December 2026) and are included with permission. Shields also informed us of an independent proof that the pairwise depth is exactly $B(n)$. Our own derivation of both bounds, including the unit-difference chains, was recorded in unpublished notes dated 28 December 2026.
+Johnny Shields [S] introduced the arithmetic function $B(n)$ and the two ratio restrictions in October 2026 and proved that $B(n)$ parts suffice to distinguish any two classes. Shields also determined exactly the largest pairwise depth among all degrees up to $N$ [S, Theorem 1.3]; Theorem A gives the value in each single degree. The direct argument lowering the exposure cutoff to $B(n)$ for $n\ge5$ and the observation about the unrestricted unsigned hull in degrees three and four were communicated to us by Johnny Shields (personal communication, 29 December 2026) and are included with permission. Shields also informed us of a separate proof that the pairwise depth is exactly $B(n)$.
 
 Part I turns the vertex question into a statement about averages. Sections 1 to 4 recover the full vector, §5 gives integral supporting forms and §6 finds their optimal depth. Part II uses supporting forms in the other direction. A negative value rules out a nonnegative ribbon expansion of an LLT coefficient, and disjoint unions let us measure how much an added component can change that value.
 
@@ -24,7 +24,7 @@ Part I turns the vertex question into a statement about averages. Sections 1 to 
 
 ## What changes in this version
 
-| Question | v1.0.0 | v1.1.0 |
+| Question | v1.0.0 | v1.1.1 |
 |---|---|---|
 | Exposure for $n\ge5$ | Uniform $\Omega(n)+2$ | Exact $B(n)$ |
 | Sharpness | Selected degrees | Every admissible chain |
@@ -593,7 +593,7 @@ For example, all the individual tests (1) pass on $b=(1,1,1,3,1,2,1)$ of size 11
  [q^6](H_4+H_8-2E_0+E_2+E_4+E_6+E_8)=12-77+0+0+56+7+0=-2 .
 ```
 
-The exact minima of $c\cdot z$ at $j=0,\ldots,10$ are $(2,0,-1,0,-1,0,-1,0,-1,0,0)$. Thus two forms together detect a failure that all the individual tests miss. Appendix A.3 gives two independent evaluations.
+The exact minima of $c\cdot z$ at $j=0,\ldots,10$ are $(2,0,-1,0,-1,0,-1,0,-1,0,0)$. Thus two forms together detect a failure that all the individual tests miss. Appendix A.3 gives two separate evaluations.
 
 ## 6. Disjoint unions and a derivation
 
@@ -740,7 +740,7 @@ The 14 modules of `RibbonSharp` add 200 named theorems. The upper proof follows 
 
 The verifier rebuilds both trees twice, checks all 59 object digests against the reference list, prints the axioms of all 1,068 named theorems and checks the dependency closure. The exported proofs are replayed with `leanchecker` and `nanoda` with no permitted axioms. The separate collection from version 1.0.0 retains nine modules with 992 named theorems. These include 19 for forbidden patterns, 12 for residual and deficit arithmetic, 8 for hook and coefficient inequalities, 2 for a mixed chain, 16 for cuts and transport, and 935 separator rows. The graph positivity arguments combining these facts with Wang's theorem and the finite data are given in Part II.
 
-As independent arithmetic checks the four prescriptions agree for $5\le n\le3000$. The sum of $B(n)$ from five through 400 is 1,695. In degrees at most 200 there are 880 admissible chains, with signed differences summing to $-162$. The rational hull check covers degrees one through eight. None of these finite ranges enters the general proof.
+As additional arithmetic checks, the four prescriptions agree for $5\le n\le3000$. The sum of $B(n)$ from five through 400 is 1,695. In degrees at most 200 there are 880 admissible chains, with signed differences summing to $-162$. The rational hull check covers degrees one through eight.
 
 ## A.2 Interface to the integer certificates
 
@@ -786,7 +786,7 @@ Each area word in `data/explicit.json` has either one expansion for each exponen
 
 pass. A path here can have multiple edge blocks. This list is distinct from the classification of three cliques.
 
-For each partition $\mu$ fix the color multiplicities in that order. To compute the monomial coefficient, choose the subset $S$ receiving the last color, $|S|=\mu_{\ell(\mu)}$, and recurse on the remaining induced graph. The shift is the number of increasing edges from its complement to $S$. With one color the answer is one. Base $2^{32}$ stores these polynomials without carries since each coefficient is bounded by $11!$. The Kostka matrix is computed independently by removing the horizontal strip of the largest letter, then inverted by triangular subtraction. For ribbons we expand complete products with the same matrix and apply Boolean inclusion-exclusion. For a positive certificate we compare every Schur coordinate. For a negative certificate we evaluate every ribbon and require a strictly negative value on the specified coefficient.
+For each partition $\mu$ fix the color multiplicities in that order. To compute the monomial coefficient, choose the subset $S$ receiving the last color, $|S|=\mu_{\ell(\mu)}$, and recurse on the remaining induced graph. The shift is the number of increasing edges from its complement to $S$. With one color the answer is one. Base $2^{32}$ stores these polynomials without carries since each coefficient is bounded by $11!$. The Kostka matrix is computed separately by removing the horizontal strip of the largest letter, then inverted by triangular subtraction. For ribbons we expand complete products with the same matrix and apply Boolean inclusion-exclusion. For a positive certificate we compare every Schur coordinate. For a negative certificate we evaluate every ribbon and require a strictly negative value on the specified coefficient.
 
 **Small components (Theorem II.4).** The finite identities needed for sufficiency are nonnegative integral ribbon expansions in `data/EXPANSIONS.md`, each an identity of integers checked by `verify.py` against `data/explicit.json`. In item 1 of Theorem II.4 at least one component must have three vertices, and more than one may do so. Each row lists the area words in the accompanying data, where exchanging disjoint components has no effect.
 
@@ -796,7 +796,7 @@ For each partition $\mu$ fix the color multiplicities in that order. To compute 
 | $X,P_3$ and one more | 121101100, 1211011010, 12110110110, 12110210110 |
 | $Y,K_3$ | 22210210 |
 
-**Mixed chain (Part II, §5).** The combined test at degree eleven gives $-2$. The verifier evaluates it by subset recursion and independently by color classes. The signed digit and the 1,024 cut-set inequalities are certified in `src/RibbonSchur/MixedChainWitness.lean`.
+**Mixed chain (Part II, §5).** The combined test at degree eleven gives $-2$. The verifier evaluates it by subset recursion and separately by color classes. The signed digit and the 1,024 cut-set inequalities are certified in `src/RibbonSchur/MixedChainWitness.lean`.
 
 The verifier uses integers at $q=2^{3n+10}$ for equation (3) of Part II, with balanced digit decoding. A connected subset starts at a vertex with contribution $q^{d_v}$. Adding a vertex with $h$ earlier selected neighbors in its block contributes $q^{d_v}-q^{d_v-h}$ to the product for $A_k$. On entering a new block only partial subsets ending at the joint can extend. Each coefficient has magnitude below $2^{2n}$ by counting subsets and product choices, so the signed digits also suffice after the hook corrections, which change any coefficient by at most $2^{n-1}+1$. In the worked example $n=11$, adding a guard of $2^{23}$ in every base-$`2^{24}`$ digit through degree 14 prevents borrows. Indeed the two subset sizes together use fewer than $2^{11}$ subsets and at most $2^7$ terms each, and the hooks contribute at most $2^{10}+2$. The digit at degree 6 falls short of its guard by exactly 2.
 

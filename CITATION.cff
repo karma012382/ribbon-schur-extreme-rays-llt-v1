@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the paper and the version of the accompanying software you used."
 title: "Extreme rays of the ribbon Schur cone and positivity of unicellular LLT polynomials"
 type: software
-version: "1.1.0"
-date-released: "2026-12-29"
+version: "1.1.1"
+date-released: "2026-12-30"
 authors:
   - family-names: Kim
     given-names: Kangsu
@@ -24,4 +24,4 @@ identifiers:
     value: "10.5281/zenodo.25690559"
     description: "Concept DOI for all versions"
 abstract: >-
-  For n ≥ 5 the exact unsigned exposure and separation depths both equal Johnny Shields’s arithmetic bound B(n). Every admissible divisor chain gives a pair with a unit difference. The three clauses of the Billera, Thomas and van Willigenburg conjecture are proved over any ordered field in partition coordinates. The graph results concern forbidden ordered subgraphs, clique chains and small components for unicellular LLT polynomials. Version 1.1.0 revises 10.5281/zenodo.25690560. Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. I directed the research, set the verification standards, reviewed all results, and take full responsibility for the content.
+  For n ≥ 5 the exact unsigned exposure and separation depths both equal Johnny Shields’s arithmetic bound B(n). Every admissible divisor chain gives a pair with a unit difference. The three clauses of the Billera, Thomas and van Willigenburg conjecture are proved over any ordered field in partition coordinates. The graph results concern forbidden ordered subgraphs, clique chains and small components for unicellular LLT polynomials. Version 1.1.1 revises 10.5281/zenodo.25690560. Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. I directed the research, set the verification standards, reviewed all results, and take full responsibility for the content.

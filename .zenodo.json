@@ -1,6 +1,6 @@
 {
   "title": "Extreme rays of the ribbon Schur cone and positivity of unicellular LLT polynomials",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "upload_type": "software",
   "description": "<p>For n ≥ 5 the exact unsigned exposure and separation depths both equal Johnny Shields’s arithmetic bound B(n). Every admissible divisor chain gives a pair with a unit difference. The three clauses of the Billera, Thomas and van Willigenburg conjecture are proved over any ordered field in partition coordinates. The graph results concern forbidden ordered subgraphs, clique chains and small components for unicellular LLT polynomials.</p><p>MIT for code, data and proofs. CC BY 4.0 for the paper.</p><p>AI-Assistance Disclosure. Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. I directed the research, set the verification standards, reviewed all results, and take full responsibility for the content.</p>",
   "creators": [
@@ -34,7 +34,7 @@
       "scheme": "doi"
     },
     {
-      "identifier": "https://github.com/karma012382/ribbon-schur-extreme-rays-llt-v1/releases/tag/v1.1.0",
+      "identifier": "https://github.com/karma012382/ribbon-schur-extreme-rays-llt-v1/releases/tag/v1.1.1",
       "relation": "isIdenticalTo",
       "scheme": "url"
     },

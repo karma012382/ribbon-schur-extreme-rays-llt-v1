@@ -7,7 +7,7 @@ ORCID [0009-0003-3133-8151](https://orcid.org/0009-0003-3133-8151) · KARMA082@p
 
 [Paper](MANUSCRIPT.pdf) · [Readable text](MANUSCRIPT.md) · [LaTeX](MANUSCRIPT.tex) · [Verifier](verify.py)
 
-Version 1.1.0 revises [v1.0.0](https://doi.org/10.5281/zenodo.25690560). [Concept DOI](https://doi.org/10.5281/zenodo.25690559) · [Release notes](RELEASE_NOTES_EXTERNAL.md) · [한국어 요약](SUMMARY_KO.md)
+Version 1.1.0 revises [v1.0.0](https://doi.org/10.5281/zenodo.25690560). [Concept DOI](https://doi.org/10.5281/zenodo.25690559) · [Release notes](RELEASE_NOTES_EXTERNAL.md)
 
 ## Part I. Extreme rays
 
@@ -63,7 +63,7 @@ pdflatex -no-shell-escape -halt-on-error MANUSCRIPT.tex
 
 ## Earlier work and licensing
 
-[K. Kim (2026), version 1.0.0](https://doi.org/10.5281/zenodo.25680273) · [concept DOI](https://doi.org/10.5281/zenodo.25680272) · [tagged manuscript](https://github.com/karma012382/llt-ribbon-schur-cone-v1/blob/v1.0.0/MANUSCRIPT.md). This earlier work includes the classification through eight vertices. The present release is independently verifiable.
+[K. Kim (2026), version 1.0.0](https://doi.org/10.5281/zenodo.25680273) · [concept DOI](https://doi.org/10.5281/zenodo.25680272) · [tagged manuscript](https://github.com/karma012382/llt-ribbon-schur-cone-v1/blob/v1.0.0/MANUSCRIPT.md). This earlier work includes the classification through eight vertices.
 
 Code, data and Lean sources use MIT. The paper uses CC BY 4.0. See [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff).
 
